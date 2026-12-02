@@ -110,3 +110,10 @@
 - Measured physical-camera input at the Mac relay for 20 seconds while the owner left Status visible over Sidecar. Four five-second intervals measured **30.0, 29.9, 29.9, and 30.2 source fps**. Every sample reported fresh camera frames and one OBS relay client. This verifies continuing USB camera video beyond an animated tile or relay output clock.
 - No camera images or recordings were saved. Capture settings, wire framing, stale-frame behavior, and OBS routing were unchanged. The Camera fallback compiles but switching back during an active PiP session was not separately acceptance-tested in this experiment.
 - Status-only PiP is a verified local behavior on the reference iPad, not a claim of App Store review acceptance, arbitrary floating controls, invisible capture, or support for stashed/closed PiP. The tile must remain visible.
+
+## Strip footprint experiment — December 2, 2026
+
+- Added a 6:1 Strip shape request with a compact status layout: camera icon, activity label, and sent-frame count, without the longer connection-detail text. Status layout adapts to short bounds to avoid clipping.
+- The owner confirmed Strip was readable and continued streaming over Sidecar, but reported that its width exceeded the earlier portrait tile. A thinner shape did not establish a smaller overall footprint.
+- Tested a 2.4:1 Compact shape. iPadOS initially retained the previous width and made it taller. Pinching inward reduced its width, but the owner still found it taller than Strip and no better overall than Square. Removed Compact rather than retaining an ineffective option; Square remains the default and Strip remains a height-priority alternative.
+- A five-second Mac relay measurement after the experimental update reported fresh source frames at 30.1 fps with an OBS client. Camera capture/output settings were unchanged. Signed cleanup build and documentation checks passed; cleanup was installed/launched. No exact system tile dimensions were measured, and no smaller-than-system-minimum claim is made.

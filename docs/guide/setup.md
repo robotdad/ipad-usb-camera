@@ -100,7 +100,7 @@ A source frame rate near 30 and an OBS clock of 30 do not by themselves verify T
 
 1. In the iPad camera app, tap **Float camera for Sidecar**.
 2. Switch to Sidecar and put the Mac Teams window on the iPad display.
-3. Choose **Square** or **Wide** under **Floating tile shape**, then keep the PiP tile visible during the meeting. Square crops the floating preview only; the Mac still receives the full widescreen image. Drag it to a corner away from meeting controls. Pinch outward to enlarge it, or inward to return to iPadOS’s minimum. iPadOS determines the actual footprint. Resizing the preview does not change the camera stream’s resolution or frame rate.
+3. Choose a shape under **Floating tile shape**, then keep the PiP tile visible during the meeting. Square crops the floating preview only; the Mac still receives the full widescreen image. Drag it to a corner away from meeting controls. Pinch outward to enlarge it, or inward to return to iPadOS’s minimum. iPadOS determines the actual footprint. Resizing the preview does not change the camera stream’s resolution or frame rate.
 4. Keep the iPad unlocked. If the tile is stashed, closed, or another app takes the camera, iPadOS may interrupt capture.
 
 Apple supports this through [camera access while multitasking](https://developer.apple.com/documentation/avkit/accessing-the-camera-while-multitasking-on-ipad) and [video-call PiP](https://developer.apple.com/documentation/avkit/adopting-picture-in-picture-for-video-calls). An invisible, unrestricted background camera is not promised.
@@ -122,3 +122,5 @@ The receiver app by itself does not start OBS or the USB bridge. The launcher is
 ## Trying the status-only tile
 
 In the iPad app, select **Status** under **Floating tile content**, start capture, float the tile, and switch to Sidecar. The tile shows camera activity and sent-frame count instead of the self-view. Leave it visible and confirm fresh moving video on the Mac. Select **Camera** to restore the floating self-view. On the reference M1 iPad Pro, the owner confirmed Status over Sidecar and a 20-second Mac-side check measured fresh physical-camera input at approximately 30 fps. This experiment uses the same system PiP window and its size/visibility limits; it does not create an interactive overlay or remove the need for a visible tile.
+
+For the best overall footprint on the reference iPad, use **Square**. **Strip** requests a much thinner ratio but becomes wider, so thinner does not necessarily mean less covered area. Strip shows minimal status text. After changing shape, pinch inward again: iPadOS can retain the previous enlarged size. Position the tile in a corner; the app cannot enforce exact window dimensions.

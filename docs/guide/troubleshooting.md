@@ -35,6 +35,10 @@ Dragging the tile off-screen stashes it and interrupts camera capture. Keep the 
 
 Select **Status** under **Floating tile content** in the iPad app. The visible tile shows session/connection information and the sent-frame count instead of your image. This was verified over Sidecar on the reference iPad with fresh USB input measured near 30 fps. The full camera image still goes to the Mac. **Camera** selects the floating self-view again. Status does not remove the system tile or allow background capture after it is stashed.
 
+## Strip is too wide
+
+A 6:1 strip request spreads the PiP window sideways. Use **Square** for the best overall footprint found on the reference iPad; choose Strip only when reducing height matters more than width. Pinch inward again after changing shape, because iPadOS can retain an enlarged width. A tested 2.4:1 Compact option became narrower when pinched but remained taller than Strip and did not improve on Square, so it was removed. These are aspect-ratio choices, not guaranteed pixel sizes. The outgoing video stays widescreen regardless of tile shape.
+
 ## The foreground app shows no preview area
 
 Update to the current build. The inline UIKit camera view now declares a 16:9 size to SwiftUI; without an intrinsic or explicit size, the preview could collapse in the scrolling interface. Start the camera and check that the preview has a visible rectangle. A visible but black rectangle is a different rendering/capture issue; check the interruption message and Mac source freshness.

@@ -36,7 +36,7 @@ struct IPadCameraApp: App {
                                 Text(shape.title).tag(shape)
                             }
                         }.pickerStyle(.segmented)
-                        Text("Shape affects only the floating tile. The Mac still receives the full widescreen image. iPadOS controls the tile’s final size.")
+                        Text("Square keeps the tile compact in both directions. Strip is thinner but wider. Pinch inward after changing shape; iPadOS can retain the previous size.")
                             .font(.caption).foregroundStyle(.secondary)
                     }.frame(maxWidth: 480)
                     Text("Pinch the floating tile outward to enlarge it, or inward to return to iPadOS’s smallest size. Drag it to a corner and keep it on-screen.")

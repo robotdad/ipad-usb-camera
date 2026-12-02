@@ -28,11 +28,12 @@ final class CameraPreviewView: UIView {
 }
 
 enum CameraTileShape: String, CaseIterable, Identifiable {
-    case square, wide
+    case square, wide, strip
     var id: String { rawValue }
     var title: String { rawValue.capitalized }
     var preferredSize: CGSize {
         switch self {
+        case .strip: return CGSize(width: 300, height: 50)
         case .square: return CGSize(width: 180, height: 180)
         case .wide: return CGSize(width: 240, height: 135)
         }
@@ -50,6 +51,9 @@ final class CameraStatusView: UIView {
     private let title = UILabel()
     private let detail = UILabel()
     private let count = UILabel()
+    var stripLayout = false {
+        didSet { setNeedsLayout() }
+    }
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -68,23 +72,41 @@ final class CameraStatusView: UIView {
         }
         detail.textColor = .lightGray
         count.textColor = .lightGray
-        let stack = UIStackView(arrangedSubviews: [icon, title, detail, count])
-        stack.axis = .vertical
-        stack.alignment = .center
-        stack.spacing = 6
-        stack.translatesAutoresizingMaskIntoConstraints = false
-        addSubview(stack)
-        NSLayoutConstraint.activate([
-            stack.centerXAnchor.constraint(equalTo: centerXAnchor),
-            stack.centerYAnchor.constraint(equalTo: centerYAnchor),
-            stack.leadingAnchor.constraint(greaterThanOrEqualTo: leadingAnchor, constant: 10),
-            stack.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -10),
-            icon.heightAnchor.constraint(equalToConstant: 27)
-        ])
+        clipsToBounds = true
+        for view in [icon, title, detail, count] { addSubview(view) }
         update(running: false, interrupted: false, sessionRunning: false,
                status: "Start the camera", frames: 0)
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        let compact = stripLayout || bounds.height < 110
+        let width = max(0, bounds.width - 20)
+        detail.isHidden = compact
+        if compact {
+            // Two short lines fit even if AVKit clamps the requested strip.
+            icon.frame = CGRect(x: 10, y: (bounds.height - 20) / 2, width: 22, height: 20)
+            let textX: CGFloat = 40
+            let textWidth = max(0, bounds.width - textX - 10)
+            title.textAlignment = .left
+            count.textAlignment = .left
+            title.font = .systemFont(ofSize: 13, weight: .semibold)
+            count.font = .monospacedDigitSystemFont(ofSize: 9, weight: .regular)
+            title.frame = CGRect(x: textX, y: (bounds.height - 32) / 2, width: textWidth, height: 18)
+            count.frame = CGRect(x: textX, y: (bounds.height - 32) / 2 + 18, width: textWidth, height: 14)
+        } else {
+            let top = max(4, (bounds.height - 105) / 2)
+            icon.frame = CGRect(x: (bounds.width - 30) / 2, y: top, width: 30, height: 27)
+            title.textAlignment = .center
+            count.textAlignment = .center
+            title.font = .systemFont(ofSize: 15, weight: .semibold)
+            count.font = .monospacedDigitSystemFont(ofSize: 10, weight: .regular)
+            title.frame = CGRect(x: 10, y: top + 33, width: width, height: 18)
+            detail.frame = CGRect(x: 10, y: top + 57, width: width, height: 28)
+            count.frame = CGRect(x: 10, y: top + 91, width: width, height: 14)
+        }
+    }
 
     func update(running: Bool, interrupted: Bool, sessionRunning: Bool, status: String, frames: Int) {
         let capturing = running && sessionRunning && !interrupted
@@ -165,6 +187,7 @@ final class CameraPiP: NSObject, ObservableObject, AVPictureInPictureControllerD
     }
 
     private func applyPreferredTileSize() {
+        statusView.stripLayout = tileShape == .strip
         // AVKit treats this as a preference. iPadOS controls the final window
         // size and the user can resize it with a pinch gesture.
         callViewController?.preferredContentSize = preferredTileSize
@@ -178,6 +201,7 @@ final class CameraPiP: NSObject, ObservableObject, AVPictureInPictureControllerD
         captureSession = session
         pipPreview = CameraPreviewView()
         callViewController = call
+        applyPreferredTileSize()
         applyTileContent()
         let content = AVPictureInPictureController.ContentSource(activeVideoCallSourceView: source, contentViewController: call)
         let pip = AVPictureInPictureController(contentSource: content)
