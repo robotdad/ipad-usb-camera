@@ -18,3 +18,5 @@ This is an initial prototype, not yet a verified iPad webcam.
 - Mac app launched and its preview/controls were visually inspected.
 
 GitHub Actions builds the iPad app against the simulator SDK without signing, in addition to running the Mac checks. Its result must be checked separately; it does not exercise physical camera capture or USB.
+
+- USB bridge smoke check reached the attached iPad and received `Connection refused`, consistent with the camera app not being installed/running yet. This confirms device reachability, not video streaming.
