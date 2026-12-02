@@ -62,3 +62,15 @@
 - The owner also confirmed the PiP landscape fix works.
 
 - Independently captured OBS Virtual Camera through AVFoundation into a null output: 90 frames over three seconds at 30 fps, with changing, non-black luma measurements. No video file was saved. This confirms the signed virtual camera delivers actual picture frames to a camera client, beyond OBS’s internal preview.
+
+## Documentation, artwork, and public website
+
+- Added a complete source-build setup guide, agent-assisted brief, architecture, troubleshooting, development guide, contribution notes, current privacy notes, and AGENTS.md.
+- Added a staged roadmap for reliability, native signing/activation, product/TestFlight preparation, and review-dependent App Store/Mac distribution.
+- The owner authorized public source and MIT licensing. The repository is public; credentials and local signing-team selection are not included in this documentation change.
+- Created original SVG icon studies. The selected direction is Loopback in graphite with a simplified USB-C shape. App icons have not been applied.
+- Added a buildless GitHub Pages site under docs/, including the origin/use case, source setup, roadmap, FAQ, and vector-art review/download page.
+- Local site/document links, HTML anchors/assets, and vector XML checks passed. Icon masters contain editable shapes rather than embedded bitmap artwork.
+- Browser checks confirmed loaded imagery, responsive layouts without horizontal overflow, working command-copy feedback, FAQ expansion, and no logged browser errors during those checks.
+- Existing protocol/receiver/pixel/relay checks passed after the setup helpers were updated to prefer full Xcode without a global tool switch.
+- GitHub Pages reported a successful build/deployment at https://robotdad.github.io/ipad-usb-camera/. This does not claim any App Store submission or native camera activation.
