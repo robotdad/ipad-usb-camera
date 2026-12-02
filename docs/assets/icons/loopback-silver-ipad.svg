@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc"><title id="title">Loopback USB-C — Silver / ipad</title><desc id="desc">A screen, camera lens and looping USB-C cable. Editable vector artwork.</desc><defs><linearGradient id="bg" x2=".9" y2="1"><stop stop-color="#fafcff"/><stop offset="1" stop-color="#e8edf4"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#bg)"/><g><path d="M610 716H300c-55 0-100-45-100-100V344c0-55 45-100 100-100h424c55 0 100 45 100 100v272c0 55-45 100-100 100H610v62c0 38 30 68 68 68h28" fill="none" stroke="#273448" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="512" cy="480" r="128" fill="none" stroke="#273448" stroke-width="50"/><circle cx="512" cy="480" r="40" fill="#486df2"/>
+<rect x="695" y="798" width="110" height="96" rx="27" fill="#273448"/>
+<rect x="787" y="816" width="112" height="60" rx="28" fill="#a4b2c5" stroke="#e8edf4" stroke-width="7"/>
+<rect x="812" y="839" width="62" height="14" rx="7" fill="#e8edf4"/></g></svg>

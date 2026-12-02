@@ -1,97 +1,90 @@
 # iPad USB Camera
 
-Use an iPad's front camera in Teams on the Mac over USB, including while the iPad displays Teams through Sidecar.
+**Make your second screen your camera, too.**
 
-Current path: **iPad camera → USB → Mac bridge → OBS Virtual Camera → Teams**. Camera traffic stays local. The iPad does not need Teams, Intune, an App Store release, or a paid developer account.
+Put Teams on your iPad using Sidecar, and use that iPad's front camera for the meeting. Teams runs on the Mac; the iPad supplies the picture over USB.
 
-The native macOS camera extension is also preserved for switching away from OBS after obtaining eligible Apple Developer membership.
+[Project website](https://robotdad.github.io/ipad-usb-camera/) · [Set it up](docs/guide/setup.md) · [Roadmap](ROADMAP.md) · [Agent instructions](AGENTS.md) · [Icon concepts](https://robotdad.github.io/ipad-usb-camera/icons.html)
 
-## Meeting setup
+## Why this exists
 
-1. Connect the iPad to the Mac using a data-capable USB cable.
-2. Open **iPad USB Camera** on the iPad and tap **Start camera**.
-3. Tap **Float camera for Sidecar**, then switch to Sidecar and place the Mac's Teams window on that display.
-4. **Keep the floating camera tile visible.** Hiding/stashing it, locking the iPad, or another app taking the camera can interrupt capture.
-5. Start the Mac bridge and OBS with:
+I wanted to use an iPad as a second screen for meetings, with the camera on the same device as the people I was looking at. Using a webcam on another display meant looking away from the conversation. Running Teams directly on this personal iPad wasn't an option in my managed work setup.
 
-   ```sh
-   cd ~/Source/ipad-usb-camera
-   ./scripts/start-obs-camera.sh
-   ```
+The solution is to keep Teams on the Mac, move its window onto the iPad with Sidecar, and bring the iPad's camera back to the Mac over USB. No Teams installation or work-account sign-in is needed on the iPad.
 
-6. OBS should use profile/scene collection **iPad USB Camera**, scene **iPad Camera**, and show **Stop Virtual Camera**, indicating that the camera is running. Its virtual-camera output is set to **Source → iPad USB Video**.
-7. In Teams → Settings → Devices → Camera, select **OBS Virtual Camera**. Use your normal Mac microphone and speakers.
+This is a development prototype you can build yourself today. **There is no App Store release yet.** The working route uses OBS's signed virtual camera. Our own native camera extension is implemented but still needs eligible Apple Developer signing and real installation testing.
 
-The USB bridge, Mac bridge, and OBS must remain running. The camera target is **1280×720 at 30 fps**; physical incoming frames were measured at 29.9 fps with PiP/Sidecar active. OBS is also configured for 30 fps.
+## What works today
 
-OBS uses a dedicated collection and profile. The setup script does not replace existing collections or overwrite an existing iPad collection. It starts the virtual camera; it does not start recording or broadcast to a streaming service.
+- Front-camera video over a data-capable USB cable.
+- 1280×720 source video, measured at about 30 fps on an M1 iPad Pro.
+- A floating Picture in Picture camera tile while Sidecar is foregrounded.
+- Local Mac preview and a dedicated OBS profile/scene collection.
+- OBS Virtual Camera selected in Teams, with working video confirmed after a Teams restart.
+- Automatic USB reconnect attempts and black output when source frames become stale.
 
-## PiP and Sidecar
+Keep the floating camera tile visible. Stashing it or locking the iPad can pause capture. See [known limitations](docs/guide/troubleshooting.md#camera-pauses-when-leaving-the-ipad-app).
 
-The app uses Apple's video-call Picture in Picture support with multitasking camera access on supported iPads. Removing the original stop-on-background handler alone would not satisfy iPadOS's camera rules. The small PiP camera tile keeps the camera visible while another app, including Sidecar, is foregrounded.
+## Build it before the Store release
 
-The app supports Split View/Stage Manager as well. A device that does not report multitasking camera support displays a warning. Apple can pause the camera when PiP is stashed; keep it visible throughout the meeting.
-
-The video stream uses landscape-right orientation (iPad top edge on the left). The PiP preview now explicitly applies the same orientation after its capture connection exists. A full camera preview is available in the iPad app.
-
-## OBS approval and troubleshooting
-
-On this Mac's macOS version, camera-extension approval was under **System Settings → General → Login Items → Extensions → OBS → Show Detail**, with the switch described as **Provides additional functionality for media applications**. Other macOS versions group it under **Camera Extensions**. Approval/authentication must be completed by the owner.
-
-After approval, restarting OBS loaded the installed update to OBS 33.0.3 and allowed its virtual camera to start. OBS 32.0.4 previously reported that the virtual camera system process could not be found.
-
-- **Black picture:** check the iPad app, visible PiP tile, USB cable, and Mac bridge status. Video intentionally turns black after one second without new source frames.
-- **OBS stays black although the Mac preview works:** select **iPad USB Video** in OBS and click **Refresh**. This is especially useful if OBS opened before the Mac relay was available.
-- **Connection loss:** the Mac bridge retries the iPad connection every two seconds. **Connect / Reconnect** is also available.
-- **Teams preview is black while OBS has video:** ensure OBS virtual-camera output is **Source → iPad USB Video**, then fully quit and reopen Teams while OBS Virtual Camera remains running. Switching cameras alone did not resolve the initial black preview; it worked after the Teams restart.
-- **OBS Virtual Camera is missing from Teams:** make sure the OBS camera extension is enabled and its virtual camera is running. Reopen Teams if its device list has not refreshed.
-- **Free-account app expired:** rebuild/reinstall from Xcode using your Personal Team. Free provisioning expires after seven days.
-
-## Direct iPad installation / development
-
-Requires full Xcode, iPadOS 16+, a paired/trusted iPad with Developer Mode enabled, and an Apple Account in Xcode. Current hardware verification used an M1 iPad Pro with iPadOS 18.7.8.
+You need a Mac, full Xcode, an iPad, a USB data cable, a free Apple Account for signing the iPad app, Homebrew, and OBS. The reference setup uses iPadOS 18.7.8 on a 12.9-inch M1 iPad Pro; other devices need validation, especially for camera multitasking.
 
 ```sh
+git clone https://github.com/robotdad/ipad-usb-camera.git
+cd ipad-usb-camera
 brew install libusbmuxd xcodegen
-xcodegen generate --spec project.yml
-open iPadUSBCamera.xcodeproj
+./scripts/open-ipad-project.sh
 ```
 
-Choose your Personal Team under Signing & Capabilities, select the physical iPad, and Run. Approve signing on the Mac and trust the developer profile on the iPad if prompted. No signing credentials are committed.
+In Xcode, sign in with your Apple Account, select your **Personal Team**, select the connected iPad, and Run. You must enable Developer Mode, trust the development profile if prompted, and allow camera access on the physical iPad. Free signing expires after seven days.
 
-`project.yml` is the reproducible iPad project definition. Generating it may require reselecting your signing team locally.
+Then:
 
-## Checks
+1. On the iPad, tap **Start camera**, then **Float camera for Sidecar**. Switch to Sidecar and keep the tile visible.
+2. On the Mac, run `./scripts/start-obs-camera.sh`.
+3. Approve OBS's camera extension if needed. In OBS, use the **iPad USB Camera** profile/collection and verify **Stop Virtual Camera** is shown.
+4. In Teams → Settings → Devices → Camera, choose **OBS Virtual Camera**. If its preview stays black, fully quit and reopen Teams while OBS remains running.
+
+Use your usual Mac microphone and speakers. This project currently transports video only. Follow the [complete setup guide](docs/guide/setup.md), including prerequisites and approval screens, rather than relying on this quick start alone.
+
+### Working with an agent
+
+Give your agent this repository and ask it to read [AGENTS.md](AGENTS.md), then follow [the agent-assisted setup brief](docs/guide/agent-setup.md). Signing, device trust, Developer Mode, and certain macOS approvals require your own interaction. Agents should verify actual incoming camera frames and settled Teams video, not only a selected camera name or an OBS preview.
+
+## How the pieces fit
+
+```text
+iPad camera + visible PiP
+        │  JPEG video / USB
+        ▼
+iproxy → Mac receiver → local OBS relay → OBS Virtual Camera → Teams
+```
+
+The app listens only on the iPad's loopback interface. `iproxy -l` forwards through USB to the Mac's loopback port 28765. The Mac bridge serves the OBS input on loopback port 28766. The relay is not a cloud service and does not expose the camera on the LAN.
+
+The camera software does not save images. OBS and Teams can record or transmit video according to their own settings and your actions. See [privacy](PRIVACY.md) and [architecture](docs/guide/architecture.md).
+
+## Development and verification
 
 ```sh
 ./scripts/test.sh
-swift run CameraChecks --live
 ./scripts/build-native-camera.sh --unsigned
 ```
 
-The default checks cover TCP framing, real JPEG decoding through the receiver, camera pixel/sample formats, and the OBS HTTP relay including stale-video replacement with black. The `--live` check takes the single direct iPad connection, so disconnect the Mac preview/relay before using it.
+`swift run CameraChecks --live` checks a physical iPad stream, but needs the iPad's single direct connection: disconnect the Mac bridge before running it. [Development guide](docs/guide/development.md) covers projects, signing, tests, website checks, and changes that need hardware verification.
 
-The Mac relay publishes local-only input at `http://127.0.0.1:28766/` for OBS's browser source, with JPEG frames at `/stream.mjpeg`. It serves no camera images to the LAN, limits clients and in-flight sends, and saves no images. `/health` reports source frame counts/freshness for verification; the relay's output clock does not substitute for measuring incoming camera fps.
+[VALIDATION.md](VALIDATION.md) distinguishes observed results from remaining checks. No camera images need to be recorded or committed to verify the pipeline.
 
-## Switch to our native camera later
+## The native camera and App Store path
 
-See [native camera setup](NativeCamera/README.md). The native camera source, setup app, reproducible Xcode project, and build script remain in the repository. It consumes the same iPad USB stream, now at 30 fps.
+The iPad app works with a free Personal Team. Registering our own macOS camera extension requires an eligible paid Apple Developer team. Its unsigned build and pixel-buffer checks pass; activation and Teams use still need verification.
 
-After enrolling an eligible paid Apple Developer team:
+When signing is available, keep the iPad app and USB bridge, replace the Mac/OBS output stage with our native camera, and select **iPad USB Camera** in Teams. [Migration instructions](NativeCamera/README.md) are already included.
 
-1. Add the team in Xcode and build with `./scripts/build-native-camera.sh --team YOUR_APPLE_TEAM_ID`.
-2. Install the signed setup app in `/Applications`, activate the camera, and approve it in System Settings.
-3. Stop OBS Virtual Camera and quit the Mac preview/OBS relay to free the iPad connection. Keep the iPad app and USB bridge running.
-4. Select **iPad USB Camera** in Teams and verify its preview.
+The [roadmap](ROADMAP.md) covers native signing, reliability, an installer-quality Mac companion, TestFlight, App Store review, privacy disclosures, icons, and the Mac distribution/sandbox decisions that must be resolved before promising a Store release.
 
-The native extension has passed unsigned compilation and pixel-buffer tests; installation and actual Teams use remain pending eligible signing. No changes to system security checks are used.
+## Contributing
 
-## Layout
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). Report issues with device/OS/app versions and the failing stage; redact account and device identifiers. Please do not upload camera recordings as a default diagnostic.
 
-- `iPadCamera/`: capture, JPEG encoding, USB server, and PiP UI.
-- `ReceiverCore/`, `MacReceiver/`: Mac receiver and preview.
-- `FrameRelay/`: local OBS bridge.
-- `CameraFrames/`, `NativeCamera/`: future native virtual camera.
-- `Shared/`: length-prefixed JPEG protocol (`IPJC`, UInt32 big-endian length, payload; 4 MiB limit).
-- `Checks/`: protocol, receiver, pixel, relay, and live checks.
-- `VALIDATION.md`: observed results and remaining limits.
+MIT licensed. Apple, iPad, Sidecar, Microsoft Teams, and OBS are names of their respective owners; this project is independent.

@@ -8,7 +8,7 @@ This component exposes the existing iPad USB stream as a Core Media I/O camera n
 - JPEG-to-BGRA conversion, camera sample timing, output dimensions, and the disconnected black-frame path pass automated checks.
 - **Installation is blocked by free-account signing.** Xcode reported:
 
-  > Personal development teams, including “Marc Goodner”, do not support the System Extension capability.
+  > Personal development teams, do not support the System Extension capability.
 
 - No native extension has been installed or activated, and Teams has not been verified with this extension.
 - Existing USB preview and iPad signing remain unchanged.
