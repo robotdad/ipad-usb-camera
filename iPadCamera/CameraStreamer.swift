@@ -138,12 +138,14 @@ final class CameraStreamer: NSObject, ObservableObject, AVCaptureVideoDataOutput
     }
 
     private func stopWithError(_ text: String) {
-        stop()
-        // Enqueue behind stop's UI update.
-        captureQueue.async { self.message(text, running: false) }
+        shutDown(message: text)
     }
 
     func stop() {
+        shutDown(message: "Stopped. Tap Start camera to resume.")
+    }
+
+    private func shutDown(message: String) {
         captureQueue.async {
             self.active = false
             if self.session.isRunning { self.session.stopRunning() }
@@ -155,9 +157,13 @@ final class CameraStreamer: NSObject, ObservableObject, AVCaptureVideoDataOutput
                 self.listener?.cancel()
                 self.listener = nil
                 self.sending = false
+                // Publish the final state after pending networking callbacks have drained.
+                DispatchQueue.main.async {
+                    UIApplication.shared.isIdleTimerDisabled = false
+                    self.status = message
+                    self.running = false
+                }
             }
-            DispatchQueue.main.async { UIApplication.shared.isIdleTimerDisabled = false }
-            self.message("Stopped. Tap Start camera to resume.", running: false)
         }
     }
 
