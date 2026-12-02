@@ -8,8 +8,9 @@ let package = Package(
     targets: [
         .target(name: "FrameProtocol", path: "Shared"),
         .target(name: "CameraFrames", path: "CameraFrames"),
+        .target(name: "FrameRelay", path: "FrameRelay"),
         .target(name: "ReceiverCore", dependencies: ["FrameProtocol"], path: "ReceiverCore"),
-        .executableTarget(name: "MacReceiver", dependencies: ["ReceiverCore"], path: "MacReceiver"),
-        .executableTarget(name: "CameraChecks", dependencies: ["FrameProtocol", "ReceiverCore", "CameraFrames"], path: "Checks")
+        .executableTarget(name: "MacReceiver", dependencies: ["ReceiverCore", "FrameRelay"], path: "MacReceiver"),
+        .executableTarget(name: "CameraChecks", dependencies: ["FrameProtocol", "ReceiverCore", "CameraFrames", "FrameRelay"], path: "Checks")
     ]
 )

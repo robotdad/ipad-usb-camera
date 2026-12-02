@@ -7,12 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		47606881F7A324D05D3B449B /* PictureInPicture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0240A98DA182BDC4A5CF5379 /* PictureInPicture.swift */; };
 		92E3185F59B1007880869828 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8B3728EFC8F0E8E3E31B96E /* App.swift */; };
 		BC244CB00AF5B9DCE307478C /* FrameProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC78CFCE8BF3C4DEB16CC0BA /* FrameProtocol.swift */; };
 		F3F5F4E41B08FD3C7872B3E3 /* CameraStreamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600C0BC278D91F7BD1692736 /* CameraStreamer.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0240A98DA182BDC4A5CF5379 /* PictureInPicture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PictureInPicture.swift; sourceTree = "<group>"; };
+		30AEF168C20EBDBD87B2B63D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		600C0BC278D91F7BD1692736 /* CameraStreamer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraStreamer.swift; sourceTree = "<group>"; };
 		6EC56FBF8C7C23D1C42D4518 /* iPadCamera.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = iPadCamera.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EC78CFCE8BF3C4DEB16CC0BA /* FrameProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameProtocol.swift; sourceTree = "<group>"; };
@@ -33,6 +36,8 @@
 			children = (
 				F8B3728EFC8F0E8E3E31B96E /* App.swift */,
 				600C0BC278D91F7BD1692736 /* CameraStreamer.swift */,
+				30AEF168C20EBDBD87B2B63D /* Info.plist */,
+				0240A98DA182BDC4A5CF5379 /* PictureInPicture.swift */,
 			);
 			path = iPadCamera;
 			sourceTree = "<group>";
@@ -115,6 +120,7 @@
 				92E3185F59B1007880869828 /* App.swift in Sources */,
 				F3F5F4E41B08FD3C7872B3E3 /* CameraStreamer.swift in Sources */,
 				BC244CB00AF5B9DCE307478C /* FrameProtocol.swift in Sources */,
+				47606881F7A324D05D3B449B /* PictureInPicture.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -127,12 +133,13 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = iPadCamera/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "iPad USB Camera";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Stream this iPad camera to your Mac over a local USB connection.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UIRequiresFullScreen = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = UIInterfaceOrientationLandscapeRight;
+				INFOPLIST_KEY_UIRequiresFullScreen = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -150,12 +157,13 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = iPadCamera/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "iPad USB Camera";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Stream this iPad camera to your Mac over a local USB connection.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UIRequiresFullScreen = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = UIInterfaceOrientationLandscapeRight;
+				INFOPLIST_KEY_UIRequiresFullScreen = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -202,7 +210,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -215,7 +223,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.3.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -261,7 +269,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -280,7 +288,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.3.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;

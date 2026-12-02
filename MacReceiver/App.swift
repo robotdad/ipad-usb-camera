@@ -1,9 +1,17 @@
 import SwiftUI
 import ReceiverCore
+import FrameRelay
 
 @main
 struct ReceiverApp: App {
-    @StateObject private var receiver = Receiver()
+    @StateObject private var receiver: Receiver
+    @StateObject private var relay: MJPEGRelay
+    init() {
+        let relay = MJPEGRelay()
+        _relay = StateObject(wrappedValue: relay)
+        _receiver = StateObject(wrappedValue: Receiver(onJPEG: { relay.publish($0) }))
+        relay.start()
+    }
 
     var body: some Scene {
         WindowGroup("iPad USB Camera") {
@@ -31,7 +39,7 @@ struct ReceiverApp: App {
                     Spacer()
                     Text("\(receiver.framesPerSecond) fps · \(receiver.frameCount) frames").monospacedDigit().foregroundStyle(.secondary)
                 }
-                Text("Preview prototype — Teams camera support comes in the next phase.")
+                Text("\(relay.status) · Select OBS Virtual Camera in Teams")
                     .font(.caption).foregroundStyle(.secondary)
             }.padding(20).frame(minWidth: 680, minHeight: 500)
                 .onAppear { receiver.connect() }

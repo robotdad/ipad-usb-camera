@@ -7,7 +7,7 @@ import Foundation
 public final class PixelFrames {
     public static let width = 1280
     public static let height = 720
-    public static let frameRate: Int32 = 15
+    public static let frameRate: Int32 = 30
     private let context = CIContext(options: [.cacheIntermediates: false])
     private let colorSpace = CGColorSpaceCreateDeviceRGB()
     private let pool: CVPixelBufferPool

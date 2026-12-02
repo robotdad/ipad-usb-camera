@@ -4,6 +4,7 @@ import Network
 import FrameProtocol
 import ReceiverCore
 import CameraFrames
+import FrameRelay
 import CoreMedia
 import CoreVideo
 
@@ -130,7 +131,7 @@ func cameraPixelChecks() throws {
     let time = CMTime(value: 42, timescale: 15)
     let sample = try pixels.sample(pixel: frame, time: time)
     try check(CMSampleBufferGetPresentationTimeStamp(sample) == time, "Sample presentation time")
-    try check(CMSampleBufferGetDuration(sample) == CMTime(value: 1, timescale: 15), "Sample frame duration")
+    try check(CMSampleBufferGetDuration(sample) == CMTime(value: 1, timescale: PixelFrames.frameRate), "Sample frame duration")
     try check(CMSampleBufferDataIsReady(sample), "Camera sample ready")
     let black = try pixels.black()
     CVPixelBufferLockBaseAddress(black, .readOnly)
@@ -142,6 +143,62 @@ func cameraPixelChecks() throws {
         throw CheckFailure(description: "Invalid JPEG accepted")
     } catch PixelFrameError.invalidImage {}
     print("PASS: Virtual-camera JPEG decoding, BGRA buffers, sample timing, and disconnected black frame")
+}
+
+func relayChecks() throws {
+    let relay = MJPEGRelay(port: 0)
+    relay.start()
+    defer { relay.stop() }
+    try waitUntil("local OBS relay ready") { relay.boundPort != nil }
+    let bitmap = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 1280, pixelsHigh: 720,
+        bitsPerSample: 8, samplesPerPixel: 3, hasAlpha: false, isPlanar: false,
+        colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+    memset(bitmap.bitmapData!, 180, bitmap.bytesPerRow * bitmap.pixelsHigh)
+    let jpeg = bitmap.representation(using: .jpeg, properties: [:])!
+    relay.publish(jpeg)
+    let connection = NWConnection(host: "127.0.0.1", port: NWEndpoint.Port(rawValue: relay.boundPort!)!, using: .tcp)
+    defer { connection.cancel() }
+    var bytes = Data()
+    var receivedGray = false
+    var receivedBlack = false
+    var validHeader = false
+    var failure: Error?
+    func receive() {
+        connection.receive(minimumIncompleteLength: 1, maximumLength: 65536) { data, _, complete, error in
+            if let data { bytes.append(data) }
+            if !validHeader, let end = bytes.range(of: Data("\r\n\r\n".utf8)) {
+                let header = String(decoding: bytes[..<end.lowerBound], as: UTF8.self)
+                validHeader = header.contains("multipart/x-mixed-replace; boundary=ipad-frame")
+                bytes = Data(bytes[end.upperBound...])
+            }
+            while let start = bytes.range(of: Data([0xff, 0xd8])),
+                  let end = bytes.range(of: Data([0xff, 0xd9]), in: start.upperBound..<bytes.endIndex) {
+                let frame = Data(bytes[start.lowerBound..<end.upperBound])
+                bytes = Data(bytes[end.upperBound...])
+                if frame == jpeg { receivedGray = true }
+                else if receivedGray, let image = NSBitmapImageRep(data: frame) {
+                    let color = image.colorAt(x: 0, y: 0)?.usingColorSpace(.deviceRGB)
+                    if let color, color.redComponent < 0.02 && color.greenComponent < 0.02 && color.blueComponent < 0.02 { receivedBlack = true }
+                }
+            }
+            if let error { failure = error }
+            else if !complete { receive() }
+        }
+    }
+    connection.stateUpdateHandler = { state in
+        if case .ready = state {
+            connection.send(content: Data("GET /stream.mjpeg HTTP/1.1\r\nHost: localhost\r\n\r\n".utf8), completion: .contentProcessed { error in failure = error })
+            receive()
+        }
+        if case .failed(let error) = state { failure = error }
+    }
+    connection.start(queue: .main)
+    try waitUntil("OBS received the original JPEG over HTTP") { receivedGray || failure != nil }
+    if let failure { throw failure }
+    try check(validHeader, "OBS multipart HTTP response")
+    try waitUntil("stale OBS source becomes black", timeout: 3) { receivedBlack || failure != nil }
+    if let failure { throw failure }
+    print("PASS: Local OBS relay streams camera JPEGs and replaces stale video with black")
 }
 
 func liveStreamCheck() throws {
@@ -182,6 +239,7 @@ do {
         try framingChecks()
         try receiverChecks()
         try cameraPixelChecks()
+        try relayChecks()
         print("All checks passed. These use synthetic images; physical iPad/USB verification is still required.")
     }
 } catch {

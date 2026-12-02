@@ -35,10 +35,14 @@ After signing succeeds, install `DerivedDataNative/Build/Products/Debug/iPad USB
 
 The camera extension connects directly to the USB bridge at `127.0.0.1:28765` while a camera client is using it. Keep the iPad camera app and USB bridge running, and **disconnect the separate Mac preview** first; the iPad supports one receiving connection at a time.
 
-The extension publishes 1280×720 BGRA at 15 fps. It reconnects to the USB bridge every two seconds after a failure. A disconnected source or one that has not produced a new frame for one second outputs black, rather than preserving a stale camera image. Multiple camera clients share one source connection. Stopping the last client closes the USB connection.
+The extension publishes 1280×720 BGRA at 30 fps. It reconnects to the USB bridge every two seconds after a failure. A disconnected source or one that has not produced a new frame for one second outputs black, rather than preserving a stale camera image. Multiple camera clients share one source connection. Stopping the last client closes the USB connection.
 
 Stable camera and stream UUIDs keep its identity consistent across launches. All stream/network state uses the provider's serial queue. Pixel buffers come from a bounded pool; allocation failures drop output frames instead of accumulating memory.
 
 ## Alternative with the free account
 
 OBS is already installed on this Mac and includes a signed virtual-camera extension. That can be used as the final camera bridge without changing the iPad app. It remains a separate third-party component and requires the owner's approval to enable its camera extension.
+
+## Migration from OBS
+
+The OBS route uses the same iPad app and USB wire protocol. After eligible signing and camera activation, stop OBS Virtual Camera and quit the Mac relay/preview, then choose **iPad USB Camera** in Teams. Keep the USB bridge and iPad app (with visible PiP when using Sidecar) running. If switching back to OBS, release the native camera in Teams and start `scripts/start-obs-camera.sh`. Both receivers must not compete for the iPad’s single direct connection.

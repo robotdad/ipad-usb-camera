@@ -9,7 +9,9 @@ final class CameraStreamer: NSObject, ObservableObject, AVCaptureVideoDataOutput
     @Published var status = "Ready. Tap Start camera."
     @Published var running = false
     @Published var framesSent = 0
-    private let session = AVCaptureSession()
+    let session = AVCaptureSession()
+    @Published var multitaskingSupported = false
+    private var observers: [NSObjectProtocol] = []
     private let captureQueue = DispatchQueue(label: "camera.capture")
     private let streamQueue = DispatchQueue(label: "camera.stream")
     private let context = CIContext(options: [.cacheIntermediates: false])
@@ -22,6 +24,19 @@ final class CameraStreamer: NSObject, ObservableObject, AVCaptureVideoDataOutput
     private var sending = false
     private var sent = 0
     private var streamID = UUID()
+
+    override init() {
+        super.init()
+        let center = NotificationCenter.default
+        observers.append(center.addObserver(forName: .AVCaptureSessionWasInterrupted, object: session, queue: .main) { [weak self] note in
+            let reason = (note.userInfo?[AVCaptureSessionInterruptionReasonKey] as? NSNumber)?.intValue ?? 0
+            self?.status = "Camera paused by iPadOS (\(reason)). Keep the floating camera tile visible, or return to this app."
+        })
+        observers.append(center.addObserver(forName: .AVCaptureSessionInterruptionEnded, object: session, queue: .main) { [weak self] _ in
+            self?.status = "Camera resumed. USB streaming continues."
+        })
+    }
+    deinit { observers.forEach { NotificationCenter.default.removeObserver($0) } }
 
     func start() {
         AVCaptureDevice.requestAccess(for: .video) { [weak self] allowed in
@@ -75,6 +90,17 @@ final class CameraStreamer: NSObject, ObservableObject, AVCaptureVideoDataOutput
                 connection.isVideoMirrored = true
             }
         }
+        if session.isMultitaskingCameraAccessSupported {
+            session.isMultitaskingCameraAccessEnabled = true
+        }
+        let multitasking = session.isMultitaskingCameraAccessSupported
+        DispatchQueue.main.async { self.multitaskingSupported = multitasking }
+        try device.lockForConfiguration()
+        if device.activeFormat.videoSupportedFrameRateRanges.contains(where: { $0.minFrameRate <= 30 && $0.maxFrameRate >= 30 }) {
+            device.activeVideoMinFrameDuration = CMTime(value: 1, timescale: 30)
+            device.activeVideoMaxFrameDuration = CMTime(value: 1, timescale: 30)
+        }
+        device.unlockForConfiguration()
         configured = true
     }
 
@@ -174,7 +200,7 @@ final class CameraStreamer: NSObject, ObservableObject, AVCaptureVideoDataOutput
     func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
         guard active else { return }
         let time = CMSampleBufferGetPresentationTimeStamp(sampleBuffer)
-        guard !lastFrameTime.isValid || CMTimeGetSeconds(time - lastFrameTime) >= 1.0 / 15.0 else { return }
+        guard !lastFrameTime.isValid || CMTimeGetSeconds(time - lastFrameTime) >= (1.0 / 30.0 - 0.003) else { return }
         lastFrameTime = time
         guard let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
         // Reserve the send slot before encoding, so a slow Mac cannot accumulate frames.
@@ -201,7 +227,7 @@ final class CameraStreamer: NSObject, ObservableObject, AVCaptureVideoDataOutput
                 if error != nil { self.removeClient(destination); return }
                 self.sent += 1
                 let count = self.sent
-                if count == 1 || count % 15 == 0 {
+                if count == 1 || count % 30 == 0 {
                     DispatchQueue.main.async { self.framesSent = count }
                 }
             })

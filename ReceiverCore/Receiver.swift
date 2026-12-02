@@ -12,7 +12,9 @@ public final class Receiver: ObservableObject {
     @Published public private(set) var framesPerSecond = 0
     private let queue = DispatchQueue(label: "camera.receiver")
     private let port: UInt16
-    public init(port: UInt16 = CameraWire.port) { self.port = port }
+    private let onJPEG: ((Data) -> Void)?
+    public init(port: UInt16 = CameraWire.port, onJPEG: ((Data) -> Void)? = nil) { self.port = port; self.onJPEG = onJPEG }
+    private var wantsConnection = false
     private var connection: NWConnection?
     private var decoder = FrameDecoder()
     private var intervalStart = Date()
@@ -22,6 +24,7 @@ public final class Receiver: ObservableObject {
 
     public func connect() {
         queue.async { [self] in
+            wantsConnection = true
             connection?.cancel()
             generation = UUID()
             let identity = generation
@@ -49,6 +52,7 @@ public final class Receiver: ObservableObject {
 
     public func disconnect() {
         queue.async { [self] in
+            wantsConnection = false
             generation = UUID()
             connection?.cancel()
             connection = nil
@@ -65,6 +69,11 @@ public final class Receiver: ObservableObject {
         connection?.cancel()
         connection = nil
         update(text, connected: false)
+        let retryID = generation
+        queue.asyncAfter(deadline: .now() + 2) { [weak self] in
+            guard let self, self.wantsConnection, self.generation == retryID else { return }
+            self.connect()
+        }
     }
 
     private func receive(_ connection: NWConnection, identity: UUID) {
@@ -77,6 +86,7 @@ public final class Receiver: ObservableObject {
                         guard let image = NSImage(data: frame), image.isValid else {
                             self.fail("Received an invalid JPEG frame."); return
                         }
+                        self.onJPEG?(frame)
                         self.intervalFrames += 1
                         let elapsed = Date().timeIntervalSince(self.intervalStart)
                         let rate: Int? = elapsed >= 1 ? Int((Double(self.intervalFrames) / elapsed).rounded()) : nil
