@@ -18,3 +18,9 @@ jobs:
           -scheme iPadCamera -configuration Debug
           -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
           -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=NO build
+      - name: Build native camera extension without signing
+        run: >-
+          xcodebuild -project iPadNativeCamera.xcodeproj
+          -scheme CameraHost -configuration Debug
+          -destination 'generic/platform=macOS'
+          -derivedDataPath DerivedDataNative CODE_SIGNING_ALLOWED=NO build

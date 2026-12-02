@@ -1,0 +1,453 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0AEAF6AA3877D85E865A7B9B /* CameraExtension.systemextension in Embed System Extensions */ = {isa = PBXBuildFile; fileRef = 48E91E32DBA77B94B6B28959 /* CameraExtension.systemextension */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		19D2279B2DE905529681A786 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5F7B6E54BBA2306F4E2F985 /* App.swift */; };
+		387CEF6D74F32706A940AEEB /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = D17A1CC5C8930D55162625C0 /* main.swift */; };
+		5094D4CBDB52E5C585BBFD8A /* PixelFrames.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0275DF0DF00349B93DDFC6F2 /* PixelFrames.swift */; };
+		86A4E607392050C7B84D965D /* Provider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AE260B0B104A26154B50872 /* Provider.swift */; };
+		F1776B07AED4A1CDAD551E1D /* FrameProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E452C3BA0751DAF2E91A602 /* FrameProtocol.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E9AAF27C81E347AA52CCD928 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4DB104CD4542C92890D5C830 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 289210ED7C9301709CC69DBD;
+			remoteInfo = CameraExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		CBC2412A41EC8A8A95C44815 /* Embed System Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(SYSTEM_EXTENSIONS_FOLDER_PATH)";
+			dstSubfolderSpec = 16;
+			files = (
+				0AEAF6AA3877D85E865A7B9B /* CameraExtension.systemextension in Embed System Extensions */,
+			);
+			name = "Embed System Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0275DF0DF00349B93DDFC6F2 /* PixelFrames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelFrames.swift; sourceTree = "<group>"; };
+		48E91E32DBA77B94B6B28959 /* CameraExtension.systemextension */ = {isa = PBXFileReference; explicitFileType = "wrapper.system-extension"; includeInIndex = 0; path = CameraExtension.systemextension; sourceTree = BUILT_PRODUCTS_DIR; };
+		5E452C3BA0751DAF2E91A602 /* FrameProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameProtocol.swift; sourceTree = "<group>"; };
+		7AE260B0B104A26154B50872 /* Provider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Provider.swift; sourceTree = "<group>"; };
+		7DC6791E2A5C8F93AE065519 /* CameraHost.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CameraHost.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8928DF107640EA54B81E61B8 /* Extension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Extension.entitlements; sourceTree = "<group>"; };
+		D17A1CC5C8930D55162625C0 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		E5AED95739DF0D74115FB331 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		F5F7B6E54BBA2306F4E2F985 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		178ADE121E4A964493453236 /* Host */ = {
+			isa = PBXGroup;
+			children = (
+				F5F7B6E54BBA2306F4E2F985 /* App.swift */,
+			);
+			name = Host;
+			path = NativeCamera/Host;
+			sourceTree = "<group>";
+		};
+		1DC67ED81E87083E84E562C3 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				48E91E32DBA77B94B6B28959 /* CameraExtension.systemextension */,
+				7DC6791E2A5C8F93AE065519 /* CameraHost.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		462191C7FDA2AA3122907406 /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				8928DF107640EA54B81E61B8 /* Extension.entitlements */,
+				E5AED95739DF0D74115FB331 /* Info.plist */,
+				D17A1CC5C8930D55162625C0 /* main.swift */,
+				7AE260B0B104A26154B50872 /* Provider.swift */,
+			);
+			name = Extension;
+			path = NativeCamera/Extension;
+			sourceTree = "<group>";
+		};
+		6C24D3A9662DC017E780ED9B = {
+			isa = PBXGroup;
+			children = (
+				C8D3EA42D18A9ADA4322431E /* CameraFrames */,
+				462191C7FDA2AA3122907406 /* Extension */,
+				178ADE121E4A964493453236 /* Host */,
+				E326CFA35CC840959AE37E34 /* Shared */,
+				1DC67ED81E87083E84E562C3 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C8D3EA42D18A9ADA4322431E /* CameraFrames */ = {
+			isa = PBXGroup;
+			children = (
+				0275DF0DF00349B93DDFC6F2 /* PixelFrames.swift */,
+			);
+			path = CameraFrames;
+			sourceTree = "<group>";
+		};
+		E326CFA35CC840959AE37E34 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				5E452C3BA0751DAF2E91A602 /* FrameProtocol.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		289210ED7C9301709CC69DBD /* CameraExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8CBEDB9D68F605D32A0BB076 /* Build configuration list for PBXNativeTarget "CameraExtension" */;
+			buildPhases = (
+				81B27789650ED5BECE547BFE /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CameraExtension;
+			packageProductDependencies = (
+			);
+			productName = CameraExtension;
+			productReference = 48E91E32DBA77B94B6B28959 /* CameraExtension.systemextension */;
+			productType = "com.apple.product-type.system-extension";
+		};
+		69606020F1184C74C0B5BBEE /* CameraHost */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F14D3F995DC61549FEE37BC9 /* Build configuration list for PBXNativeTarget "CameraHost" */;
+			buildPhases = (
+				B6F4917E320575D43CC7938A /* Sources */,
+				CBC2412A41EC8A8A95C44815 /* Embed System Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				532EAEA14A35E5919A627E55 /* PBXTargetDependency */,
+			);
+			name = CameraHost;
+			packageProductDependencies = (
+			);
+			productName = CameraHost;
+			productReference = 7DC6791E2A5C8F93AE065519 /* CameraHost.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4DB104CD4542C92890D5C830 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					289210ED7C9301709CC69DBD = {
+						ProvisioningStyle = Automatic;
+					};
+					69606020F1184C74C0B5BBEE = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = BE1480DB7BEECFA04B666E3D /* Build configuration list for PBXProject "iPadNativeCamera" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 6C24D3A9662DC017E780ED9B;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 1DC67ED81E87083E84E562C3 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				69606020F1184C74C0B5BBEE /* CameraHost */,
+				289210ED7C9301709CC69DBD /* CameraExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		81B27789650ED5BECE547BFE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1776B07AED4A1CDAD551E1D /* FrameProtocol.swift in Sources */,
+				5094D4CBDB52E5C585BBFD8A /* PixelFrames.swift in Sources */,
+				86A4E607392050C7B84D965D /* Provider.swift in Sources */,
+				387CEF6D74F32706A940AEEB /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B6F4917E320575D43CC7938A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				19D2279B2DE905529681A786 /* App.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		532EAEA14A35E5919A627E55 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 289210ED7C9301709CC69DBD /* CameraExtension */;
+			targetProxy = E9AAF27C81E347AA52CCD928 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		5A78CDE460D60ABC75260757 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 2;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MARKETING_VERSION = 0.2.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		9A40D4D386506C5F8E374FCD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = NativeCamera/Host/Host.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSSystemExtensionUsageDescription = "Make the iPad USB stream available as a camera in video apps.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.robotdad.ipad-usb-camera.host";
+				PRODUCT_NAME = "iPad USB Camera Setup";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		9F88C83ECD3CD31626620FDE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = NativeCamera/Extension/Extension.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				INFOPLIST_FILE = NativeCamera/Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.robotdad.ipad-usb-camera.extension";
+				PRODUCT_NAME = "com.robotdad.ipad-usb-camera.extension";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		C7EA520560B28ED663012FC0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 2;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MARKETING_VERSION = 0.2.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		D1E2A0B1EA8221D732FEF623 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = NativeCamera/Host/Host.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSSystemExtensionUsageDescription = "Make the iPad USB stream available as a camera in video apps.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.robotdad.ipad-usb-camera.host";
+				PRODUCT_NAME = "iPad USB Camera Setup";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		FB0DD43F0405FEC8863B3A2A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = NativeCamera/Extension/Extension.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				INFOPLIST_FILE = NativeCamera/Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.robotdad.ipad-usb-camera.extension";
+				PRODUCT_NAME = "com.robotdad.ipad-usb-camera.extension";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8CBEDB9D68F605D32A0BB076 /* Build configuration list for PBXNativeTarget "CameraExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FB0DD43F0405FEC8863B3A2A /* Debug */,
+				9F88C83ECD3CD31626620FDE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BE1480DB7BEECFA04B666E3D /* Build configuration list for PBXProject "iPadNativeCamera" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A78CDE460D60ABC75260757 /* Debug */,
+				C7EA520560B28ED663012FC0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F14D3F995DC61549FEE37BC9 /* Build configuration list for PBXNativeTarget "CameraHost" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A40D4D386506C5F8E374FCD /* Debug */,
+				D1E2A0B1EA8221D732FEF623 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4DB104CD4542C92890D5C830 /* Project object */;
+}

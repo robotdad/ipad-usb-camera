@@ -7,8 +7,9 @@ let package = Package(
     products: [.executable(name: "iPadCameraReceiver", targets: ["MacReceiver"])],
     targets: [
         .target(name: "FrameProtocol", path: "Shared"),
+        .target(name: "CameraFrames", path: "CameraFrames"),
         .target(name: "ReceiverCore", dependencies: ["FrameProtocol"], path: "ReceiverCore"),
         .executableTarget(name: "MacReceiver", dependencies: ["ReceiverCore"], path: "MacReceiver"),
-        .executableTarget(name: "CameraChecks", dependencies: ["FrameProtocol", "ReceiverCore"], path: "Checks")
+        .executableTarget(name: "CameraChecks", dependencies: ["FrameProtocol", "ReceiverCore", "CameraFrames"], path: "Checks")
     ]
 )

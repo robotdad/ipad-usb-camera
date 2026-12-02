@@ -3,6 +3,9 @@ import Foundation
 import Network
 import FrameProtocol
 import ReceiverCore
+import CameraFrames
+import CoreMedia
+import CoreVideo
 
 struct CheckFailure: Error, CustomStringConvertible {
     let description: String
@@ -110,6 +113,37 @@ func receiverChecks() throws {
     print("PASS: Mac receiver decoded JPEGs over loopback, detected disconnect, and reconnected")
 }
 
+func cameraPixelChecks() throws {
+    let pixels = try PixelFrames()
+    let bitmap = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: PixelFrames.width, pixelsHigh: PixelFrames.height,
+                                  bitsPerSample: 8, samplesPerPixel: 3, hasAlpha: false,
+                                  isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+    memset(bitmap.bitmapData!, 180, bitmap.bytesPerRow * bitmap.pixelsHigh)
+    let jpeg = bitmap.representation(using: .jpeg, properties: [:])!
+    let frame = try pixels.decode(jpeg: jpeg)
+    try check(CVPixelBufferGetWidth(frame) == 1280 && CVPixelBufferGetHeight(frame) == 720, "Camera pixel geometry")
+    try check(CVPixelBufferGetPixelFormatType(frame) == kCVPixelFormatType_32BGRA, "Camera pixel format")
+    CVPixelBufferLockBaseAddress(frame, .readOnly)
+    let value = CVPixelBufferGetBaseAddress(frame)!.load(as: UInt8.self)
+    CVPixelBufferUnlockBaseAddress(frame, .readOnly)
+    try check(value > 100, "JPEG was rendered into the output buffer")
+    let time = CMTime(value: 42, timescale: 15)
+    let sample = try pixels.sample(pixel: frame, time: time)
+    try check(CMSampleBufferGetPresentationTimeStamp(sample) == time, "Sample presentation time")
+    try check(CMSampleBufferGetDuration(sample) == CMTime(value: 1, timescale: 15), "Sample frame duration")
+    try check(CMSampleBufferDataIsReady(sample), "Camera sample ready")
+    let black = try pixels.black()
+    CVPixelBufferLockBaseAddress(black, .readOnly)
+    let blackValue = CVPixelBufferGetBaseAddress(black)!.load(as: UInt32.self)
+    CVPixelBufferUnlockBaseAddress(black, .readOnly)
+    try check(blackValue & 0x00ffffff == 0, "Disconnected camera outputs black")
+    do {
+        _ = try pixels.decode(jpeg: Data([1, 2, 3]))
+        throw CheckFailure(description: "Invalid JPEG accepted")
+    } catch PixelFrameError.invalidImage {}
+    print("PASS: Virtual-camera JPEG decoding, BGRA buffers, sample timing, and disconnected black frame")
+}
+
 func liveStreamCheck() throws {
     let receiver = Receiver()
     defer { receiver.disconnect() }
@@ -147,6 +181,7 @@ do {
     } else {
         try framingChecks()
         try receiverChecks()
+        try cameraPixelChecks()
         print("All checks passed. These use synthetic images; physical iPad/USB verification is still required.")
     }
 } catch {

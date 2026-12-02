@@ -27,3 +27,11 @@
 - Free Personal Team provisioning expires after seven days. Rebuild and reinstall when needed.
 - Personal signing-team selection remains local to this checkout; no certificates, private keys, or provisioning profiles are committed.
 - GitHub Actions is configured for unsigned simulator builds and Mac checks. Queued remote checks were superseded by local Xcode/device verification; no CI success is claimed.
+
+## Native Teams camera development
+
+- Added a native Core Media I/O camera extension and an activation/removal app.
+- Native host and extension built successfully without signing.
+- JPEG conversion to 1280×720 BGRA, camera sample timestamp/duration, and black fallback output passed checks in `CameraChecks`.
+- Signed build with the existing free Personal Team was rejected by Xcode because Personal Teams do not support the System Extension capability.
+- Native camera installation, activation, multi-client behavior, and video in Teams remain unverified. No security protections were changed.

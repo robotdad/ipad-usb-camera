@@ -1,0 +1,45 @@
+name: iPadNativeCamera
+options:
+  bundleIdPrefix: com.robotdad
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: '0.2.0'
+    CURRENT_PROJECT_VERSION: '2'
+    ENABLE_HARDENED_RUNTIME: YES
+targets:
+  CameraHost:
+    type: application
+    platform: macOS
+    deploymentTarget: '13.0'
+    sources:
+      - NativeCamera/Host/App.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.robotdad.ipad-usb-camera.host
+        PRODUCT_NAME: iPad USB Camera Setup
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSSystemExtensionUsageDescription: Make the iPad USB stream available as a camera in video apps.
+        CODE_SIGN_ENTITLEMENTS: NativeCamera/Host/Host.entitlements
+    dependencies:
+      - target: CameraExtension
+        embed: true
+        codeSign: true
+    scheme: {}
+  CameraExtension:
+    type: system-extension
+    platform: macOS
+    deploymentTarget: '13.0'
+    sources:
+      - NativeCamera/Extension
+      - Shared
+      - CameraFrames
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.robotdad.ipad-usb-camera.extension
+        PRODUCT_NAME: com.robotdad.ipad-usb-camera.extension
+        INFOPLIST_FILE: NativeCamera/Extension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: NativeCamera/Extension/Extension.entitlements
+        SKIP_INSTALL: YES
+        ENABLE_APP_SANDBOX: YES

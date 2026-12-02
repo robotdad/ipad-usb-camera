@@ -114,3 +114,7 @@ The wire protocol is `IPJC` (four bytes), a big-endian UInt32 JPEG byte length, 
 ## Verification status
 
 See `VALIDATION.md` for what has actually been checked. iPad capture, free-account signing, and the USB tunnel require installation on the physical iPad before they can be claimed working.
+
+## Native camera for Teams
+
+The native macOS camera extension is implemented in `NativeCamera/`. It compiles and its pixel/frame checks pass, but Xcode rejects installing it with a free Personal Team because that account does not support the System Extension capability. See [native camera setup](NativeCamera/README.md) for the exact status and signing requirements. The USB preview remains usable independently.
