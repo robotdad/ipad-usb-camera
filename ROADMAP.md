@@ -59,6 +59,8 @@ Acceptance: a tester can install without Xcode and complete the intended Sidecar
 
 Goal: submit an iPad app and a viable Mac companion distribution route. **Store acceptance is not yet established.**
 
+The [USB sandbox assessment](docs/guide/mac-app-store-assessment.md) found that the current usbmuxd connection is denied by App Sandbox, including with USB/network entitlements. Prefer a signed, notarized direct Mac download; keep Mac App Store distribution gated on an Apple-supported transport and a successful sandboxed end-to-end test.
+
 - Resolve the Mac companion's sandbox and USB transport story before choosing a final channel. Access to the usbmux service, bundled helpers, and extension installation must be validated against the chosen distribution requirements.
 - Evaluate **Mac App Store** distribution for the companion and camera extension. If the required USB/helper behavior cannot fit the supported sandbox/review model, use a signed, notarized Mac download alongside the iPad App Store app and explain that dependency clearly. Do not promise both apps in the Store before this is proven.
 - Prepare App Store Connect records, screenshots without personal meeting content, accurate descriptions, age ratings, support/privacy URLs, signing/export-compliance answers, and review notes.

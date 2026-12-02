@@ -62,3 +62,7 @@ Keep claims aligned across the website, README, roadmap, and validation log. Nev
 The current checkout is a source-build prototype. `ROADMAP.md` defines release gates. Reconcile Info.plist version strings and build settings before versioned releases; generated metadata must not silently override the intended version. Validate signing and installation on a clean machine before packaging.
 
 MIT covers this project's code and original vector artwork. External dependencies retain their own licenses. A distributable bundle needs an inventory and notices for any included USB/OBS or other components; a Homebrew dependency is not automatically a redistributable app component.
+
+## USB sandbox diagnostic
+
+Run `./scripts/check-usb-sandbox.sh` for the isolated socket probe and read the [Mac App Store assessment](mac-app-store-assessment.md). It does not compete for the camera stream. The loopback control requires a running Mac companion; a refused connection when the companion is closed is not a sandbox denial. Results live under `.build/sandbox-audit/` and contain no device identifiers or imagery.

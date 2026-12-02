@@ -82,3 +82,10 @@
 - Mac release build succeeded with its bundled ICNS; ad hoc signature verified. Reopened the rebuilt companion and observed fresh incoming camera frames through relay health.
 - Local website link/SVG checks and shell syntax checks passed. Visually checked the revised desktop and narrow layout; the narrow page had no horizontal overflow. Removed the personal origin quote and illustration caption, and documented daily startup and distribution choices.
 - This is a local development build, not a notarized public binary release. No new Teams or Zoom acceptance test was performed for this branding-only change.
+
+## USB App Sandbox assessment and Dock icon — December 2, 2026
+
+- Tested an isolated Swift probe against `/var/run/usbmuxd` on macOS 27.2.1. Unsandboxed connection and USB enumeration succeeded. Sandbox + network, sandbox + network + USB, and a diagnostic variant with narrow temporary socket-path file exceptions all failed socket connect with EPERM (1). Loopback connections succeeded in all variants.
+- Verified diagnostic signatures and observed container home paths for sandboxed probes. No direct camera connection, device identifiers, or imagery were used in the reports. The result blocks the current transport unchanged in a sandboxed Store build; it does not establish an App Review decision or rule out a future supported transport.
+- Added the repeatable sandbox probe, detailed assessment, and distribution recommendation to the roadmap.
+- The previous Mac bundle contained the ICNS but the owner reported a stale/generic Dock icon. Added an application delegate that explicitly sets the running application's icon from its bundled ICNS at launch. Mac release build and signature verification passed; reopened the companion, refreshed its OBS source, and confirmed fresh source frames with a relay client. Owner-visible Dock confirmation remains separate from build validation.

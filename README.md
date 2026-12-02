@@ -85,6 +85,8 @@ The iPad app works with a free Personal Team. Registering our own macOS camera e
 
 When signing is available, keep the iPad app and USB bridge, replace the Mac/OBS output stage with our native camera, and select **iPad USB Camera** in Teams. [Migration instructions](NativeCamera/README.md) are already included.
 
+The [USB sandbox assessment](docs/guide/mac-app-store-assessment.md) found a concrete blocker for the current Mac App Store route. The preferred distribution direction is an iPad Store app plus a signed, notarized direct Mac download.
+
 The [roadmap](ROADMAP.md) covers native signing, reliability, an installer-quality Mac companion, TestFlight, App Store review, privacy disclosures, icons, and the Mac distribution/sandbox decisions that must be resolved before promising a Store release.
 
 ## Contributing

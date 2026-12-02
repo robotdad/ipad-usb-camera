@@ -71,6 +71,7 @@ After relevant checks pass, avoid repeated/broader testing unless a new change o
 - SVGs are vector masters. The owner selected Loopback in graphite. Both apps use exports from those vector masters; regenerate with `scripts/generate-app-icons.sh`. Additional platform appearances remain a release gate.
 - Keep setup instructions complete for a new Mac and clear about free signing's seven-day expiry and the OBS dependency.
 - Never imply native activation, broad device compatibility, notarized packaging, TestFlight, or App Store availability is already verified.
+- The current usbmuxd socket connection was denied in isolated App Sandbox probes, even with USB/network entitlements. Read `docs/guide/mac-app-store-assessment.md`; repeat with `scripts/check-usb-sandbox.sh` when revisiting distribution. Prefer the signed/notarized direct Mac route until a supported sandbox-compatible transport is established.
 - Paid Apple membership is necessary for the native signing route but is not sufficient proof of Store compatibility. Resolve helper/USB sandboxing, entitlements, privacy, distribution, and review gates in ROADMAP.md.
 - Preserve MIT licensing and third-party notices. Do not bundle third-party binaries without reviewing their licenses and signing/distribution needs.
 

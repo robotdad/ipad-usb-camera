@@ -1,9 +1,21 @@
 import SwiftUI
+import AppKit
 import ReceiverCore
 import FrameRelay
 
+final class ReceiverAppDelegate: NSObject, NSApplicationDelegate {
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        // SwiftPM builds are wrapped in an app bundle after linking. Set the
+        // running Dock icon explicitly as well as declaring it in Info.plist.
+        guard let url = Bundle.main.url(forResource: "AppIcon", withExtension: "icns"),
+              let icon = NSImage(contentsOf: url) else { return }
+        NSApplication.shared.applicationIconImage = icon
+    }
+}
+
 @main
 struct ReceiverApp: App {
+    @NSApplicationDelegateAdaptor(ReceiverAppDelegate.self) private var appDelegate
     @StateObject private var receiver: Receiver
     @StateObject private var relay: MJPEGRelay
     init() {
