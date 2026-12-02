@@ -4,13 +4,13 @@
 
 Put Teams on your iPad using Sidecar, and use that iPad's front camera for the meeting. Teams runs on the Mac; the iPad supplies the picture over USB.
 
-[Project website](https://robotdad.github.io/ipad-usb-camera/) · [Set it up](docs/guide/setup.md) · [Roadmap](ROADMAP.md) · [Agent instructions](AGENTS.md) · [Icon concepts](https://robotdad.github.io/ipad-usb-camera/icons.html)
+[Project website](https://robotdad.github.io/ipad-usb-camera/) · [Set it up](docs/guide/setup.md) · [Roadmap](ROADMAP.md) · [Agent instructions](AGENTS.md) · [Vector artwork](https://robotdad.github.io/ipad-usb-camera/icons.html)
 
 ## Why this exists
 
-I wanted to use an iPad as a second screen for meetings, with the camera on the same device as the people I was looking at. Using a webcam on another display meant looking away from the conversation. Running Teams directly on this personal iPad wasn't an option in my managed work setup.
+Sidecar lets you use an iPad as another Mac screen, but doesn’t expose its camera to Mac apps. You can put Teams, Zoom, or another communication app on that display, yet the camera you’re looking toward is unavailable to it. A webcam on another display leaves you looking away from the people on screen.
 
-The solution is to keep Teams on the Mac, move its window onto the iPad with Sidecar, and bring the iPad's camera back to the Mac over USB. No Teams installation or work-account sign-in is needed on the iPad.
+This project adds the missing camera connection over USB. Keep the communication app on the Mac, move its window onto the iPad with Sidecar, and use that iPad’s front camera. Teams is verified with the current OBS bridge; other camera clients, including Zoom, still need testing.
 
 This is a development prototype you can build yourself today. **There is no App Store release yet.** The working route uses OBS's signed virtual camera. Our own native camera extension is implemented but still needs eligible Apple Developer signing and real installation testing.
 
@@ -24,6 +24,10 @@ This is a development prototype you can build yourself today. **There is no App 
 - Automatic USB reconnect attempts and black output when source frames become stale.
 
 Keep the floating camera tile visible. Stashing it or locking the iPad can pause capture. See [known limitations](docs/guide/troubleshooting.md#camera-pauses-when-leaving-the-ipad-app).
+
+## What needs to run for a meeting
+
+Keep the iPad camera app’s floating tile visible, and keep the Mac receiver, USB bridge, and OBS running. `./scripts/start-obs-camera.sh` starts the Mac pieces together; the receiver app alone does not. Open Teams normally, select OBS Virtual Camera, and move the meeting onto Sidecar. See [daily startup](docs/guide/setup.md#before-each-meeting).
 
 ## Build it before the Store release
 

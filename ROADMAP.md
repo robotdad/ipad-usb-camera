@@ -44,8 +44,8 @@ Acceptance: the native camera works on a clean Mac with normal security settings
 
 Goal: a reviewable app experience for people who do not use Xcode.
 
-- Select the final product name after availability/trademark checks; choose and refine one vector icon concept. Do not imply affiliation with Apple, Microsoft, or OBS.
-- Prepare iPad and Mac icon variants, including current platform appearance requirements and required exported sizes. Keep vector masters.
+- Select the final product name after availability/trademark checks; retain the selected Loopback graphite identity. Do not imply affiliation with Apple, Microsoft, or OBS.
+- The approved iPad and Mac icons are exported and included in local builds. Complete current platform appearance variants and Store artwork checks; keep vector masters.
 - Replace development-only launch instructions with onboarding, device pairing, clear permission explanations, recovery guidance, accessibility labels, keyboard support, and support links.
 - Document why PiP and camera multitasking are necessary for a Mac video-call workflow. Verify that every background mode is used only for its intended supported function.
 - Audit dependencies, redistribution obligations, privacy-sensitive APIs, entitlements, privacy manifests where applicable, and release versioning.
@@ -71,3 +71,13 @@ Apple's [App Review Guidelines](https://developer.apple.com/app-store/review/gui
 ## After the first supported release
 
 Evaluate automatic device selection, additional orientations/cameras, quality/latency controls, and other video apps based on user needs and measurements. Microphone transport is a separate feature requiring explicit consent, synchronization, routing, and echo handling. Network transport would require its own security design; the current loopback/USB boundary should not be casually widened.
+
+## GitHub binaries and Store submissions
+
+The planned first downloadable Mac preview should be Developer ID signed and notarized, published with checksums, a dependency list, and clear architecture/OS requirements. The current ad hoc signed local build is not that release. OBS and the USB helper remain separate prerequisites until packaging and licensing are resolved. Keep source setup supported in the meantime.
+
+A free-account iPad development build is provisioned for its owner’s device; publishing that IPA does not give other users a generally installable app. Continue owner-signed Xcode setup now, then use TestFlight for beta distribution after program enrollment.
+
+The iPad App Store app and a Mac App Store companion would require platform-specific builds and review. They can share a product identity through universal purchase if appropriate, but one platform’s approval does not approve the other. A Mac App Store release is optional: an iPad Store app plus a Developer ID signed, notarized Mac download is also a distribution path to evaluate. The Mac App Store requires App Sandbox; validate the USB/helper architecture before committing to that channel.
+
+References: [Apple distribution methods](https://developer.apple.com/documentation/xcode/distributing-your-app-for-beta-testing-and-releases), [Mac distribution options](https://developer.apple.com/macos/distribution), and [distribution preparation and sandbox requirements](https://developer.apple.com/documentation/xcode/preparing-your-app-for-distribution).

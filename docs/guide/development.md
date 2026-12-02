@@ -53,7 +53,7 @@ python3 scripts/check-site.py
 python3 -m http.server 8765 --directory docs
 ```
 
-Check desktop and narrow layouts, keyboard focus, navigation, copy buttons, icon downloads, and reduced-motion behavior. Source SVGs in `docs/assets/icons/` are editable vector artwork. `docs/icons.html` is a review gallery; the app icons are not changed until a concept is selected and production assets are prepared.
+Check desktop and narrow layouts, keyboard focus, navigation, copy buttons, icon downloads, and reduced-motion behavior. Source SVGs in `docs/assets/icons/` are editable vector artwork. The approved Loopback graphite icons are used by both apps. Run `./scripts/generate-app-icons.sh` after editing the vector masters (requires `rsvg-convert`, available through Homebrew’s `librsvg`). Generated iPad asset catalogs and the Mac ICNS are checked in, so normal builds do not require the exporter.
 
 Keep claims aligned across the website, README, roadmap, and validation log. Never present the native extension as installed, the App Store release as available, or a device/OS combination as tested without evidence.
 

@@ -10,12 +10,14 @@
 		47606881F7A324D05D3B449B /* PictureInPicture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0240A98DA182BDC4A5CF5379 /* PictureInPicture.swift */; };
 		92E3185F59B1007880869828 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8B3728EFC8F0E8E3E31B96E /* App.swift */; };
 		BC244CB00AF5B9DCE307478C /* FrameProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC78CFCE8BF3C4DEB16CC0BA /* FrameProtocol.swift */; };
+		F3BFF25AB5CC7E23CE155D6D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 382D9309CA0A9D1880259C1F /* Assets.xcassets */; };
 		F3F5F4E41B08FD3C7872B3E3 /* CameraStreamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600C0BC278D91F7BD1692736 /* CameraStreamer.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		0240A98DA182BDC4A5CF5379 /* PictureInPicture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PictureInPicture.swift; sourceTree = "<group>"; };
 		30AEF168C20EBDBD87B2B63D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		382D9309CA0A9D1880259C1F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		600C0BC278D91F7BD1692736 /* CameraStreamer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraStreamer.swift; sourceTree = "<group>"; };
 		6EC56FBF8C7C23D1C42D4518 /* iPadCamera.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = iPadCamera.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EC78CFCE8BF3C4DEB16CC0BA /* FrameProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameProtocol.swift; sourceTree = "<group>"; };
@@ -35,6 +37,7 @@
 			isa = PBXGroup;
 			children = (
 				F8B3728EFC8F0E8E3E31B96E /* App.swift */,
+				382D9309CA0A9D1880259C1F /* Assets.xcassets */,
 				600C0BC278D91F7BD1692736 /* CameraStreamer.swift */,
 				30AEF168C20EBDBD87B2B63D /* Info.plist */,
 				0240A98DA182BDC4A5CF5379 /* PictureInPicture.swift */,
@@ -67,6 +70,7 @@
 			buildConfigurationList = 749D560BDDE20EB458A02A3D /* Build configuration list for PBXNativeTarget "iPadCamera" */;
 			buildPhases = (
 				C248F0486312A74078B3BE1B /* Sources */,
+				37471EFF9089E19B8B6DFB77 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -111,6 +115,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		37471EFF9089E19B8B6DFB77 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F3BFF25AB5CC7E23CE155D6D /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		C248F0486312A74078B3BE1B /* Sources */ = {

@@ -68,7 +68,7 @@ After relevant checks pass, avoid repeated/broader testing unless a new change o
 
 - Run `python3 scripts/check-site.py` for local site/document link and SVG checks; visually inspect desktop and narrow layouts when changing the site.
 - Keep all site assets local, relative paths compatible with `/ipad-usb-camera/`, accessible focus/contrast, functional copy controls, and reduced-motion behavior.
-- SVGs are vector masters. Concepts are for review; do not apply an app icon without the owner's choice. Production platform assets/appearances remain a release gate.
+- SVGs are vector masters. The owner selected Loopback in graphite. Both apps use exports from those vector masters; regenerate with `scripts/generate-app-icons.sh`. Additional platform appearances remain a release gate.
 - Keep setup instructions complete for a new Mac and clear about free signing's seven-day expiry and the OBS dependency.
 - Never imply native activation, broad device compatibility, notarized packaging, TestFlight, or App Store availability is already verified.
 - Paid Apple membership is necessary for the native signing route but is not sufficient proof of Store compatibility. Resolve helper/USB sandboxing, entitlements, privacy, distribution, and review gates in ROADMAP.md.

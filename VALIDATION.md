@@ -74,3 +74,11 @@
 - Browser checks confirmed loaded imagery, responsive layouts without horizontal overflow, working command-copy feedback, FAQ expansion, and no logged browser errors during those checks.
 - Existing protocol/receiver/pixel/relay checks passed after the setup helpers were updated to prefer full Xcode without a global tool switch.
 - GitHub Pages reported a successful build/deployment at https://robotdad.github.io/ipad-usb-camera/. This does not claim any App Store submission or native camera activation.
+
+## Graphite branding and setup copy — December 2, 2026
+
+- Exported the approved Loopback SVG masters into the iPad asset catalog and Mac ICNS; repeatable export script is included.
+- Signed iPad device build succeeded; updated app installed and launched on the reference device. Compiled bundle includes AppIcon and version 0.3.0 (3).
+- Mac release build succeeded with its bundled ICNS; ad hoc signature verified. Reopened the rebuilt companion and observed fresh incoming camera frames through relay health.
+- Local website link/SVG checks and shell syntax checks passed. Visually checked the revised desktop and narrow layout; the narrow page had no horizontal overflow. Removed the personal origin quote and illustration caption, and documented daily startup and distribution choices.
+- This is a local development build, not a notarized public binary release. No new Teams or Zoom acceptance test was performed for this branding-only change.

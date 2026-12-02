@@ -110,3 +110,11 @@ Apple supports this through [camera access while multitasking](https://developer
 Stop the camera in the iPad app when finished. Stop OBS Virtual Camera or quit OBS if you no longer need it. The Mac relay turns stale video black after one second. For the next meeting, start the camera/PiP and run the launcher again if the Mac components are closed.
 
 See [troubleshooting](troubleshooting.md) and [agent-assisted setup](agent-setup.md) if a stage fails.
+
+## Before each meeting
+
+On the iPad, open iPad USB Camera, tap **Start camera**, then **Float camera for Sidecar**. Switch to Sidecar with the tile visible.
+
+On the Mac, run `./scripts/start-obs-camera.sh` from the checkout. This starts the USB bridge, builds/opens the Mac receiver, and opens OBS with the dedicated profile and virtual-camera option. Keep the Mac receiver and OBS running during the meeting; minimizing their windows is fine. If OBS is already open, confirm its virtual camera is running. Then select **OBS Virtual Camera** in Teams and move the meeting window to the iPad display. There is no need to start an OBS broadcast or recording.
+
+The receiver app by itself does not start OBS or the USB bridge. The launcher is the current convenience entry point. A future native-camera release is intended to remove the OBS dependency.
