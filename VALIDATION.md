@@ -60,3 +60,5 @@
 - Fully quit and reopened Teams while the OBS virtual camera stayed running. The owner subsequently reported that it was working.
 - Saved the direct-source route in the OBS setup script and added the Teams restart step to troubleshooting. This sequence restored the result; a single underlying cause was not established.
 - The owner also confirmed the PiP landscape fix works.
+
+- Independently captured OBS Virtual Camera through AVFoundation into a null output: 90 frames over three seconds at 30 fps, with changing, non-black luma measurements. No video file was saved. This confirms the signed virtual camera delivers actual picture frames to a camera client, beyond OBS’s internal preview.
