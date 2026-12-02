@@ -110,10 +110,45 @@ func receiverChecks() throws {
     print("PASS: Mac receiver decoded JPEGs over loopback, detected disconnect, and reconnected")
 }
 
+func liveStreamCheck() throws {
+    let receiver = Receiver()
+    defer { receiver.disconnect() }
+    receiver.connect()
+    do {
+        var lastAttempt = Date()
+        try waitUntil("first iPad camera frame", timeout: 45) {
+            if receiver.frameCount > 0 { return true }
+            if !receiver.connected && Date().timeIntervalSince(lastAttempt) >= 2 {
+                lastAttempt = Date()
+                receiver.connect()
+            }
+            return false
+        }
+        let startCount = receiver.frameCount
+        let started = Date()
+        try waitUntil("sustained iPad video", timeout: 15) { receiver.frameCount >= startCount + 60 }
+        try check(receiver.connected, "USB stream remains connected")
+        guard let image = receiver.image, image.isValid else {
+            throw CheckFailure(description: "No valid decoded camera image")
+        }
+        let elapsed = Date().timeIntervalSince(started)
+        let fps = Double(receiver.frameCount - startCount) / elapsed
+        print(String(format: "PASS: Physical iPad stream — %d decoded frames, %.1f fps, %.0f×%.0f pixels", receiver.frameCount, fps, image.size.width, image.size.height))
+        print("Frames received through the USB bridge and decoded by the production Mac receiver. No camera images saved.")
+    } catch {
+        print("Stream status: \(receiver.status), frames: \(receiver.frameCount)")
+        throw error
+    }
+}
+
 do {
-    try framingChecks()
-    try receiverChecks()
-    print("All checks passed. These use synthetic images; physical iPad/USB verification is still required.")
+    if CommandLine.arguments.contains("--live") {
+        try liveStreamCheck()
+    } else {
+        try framingChecks()
+        try receiverChecks()
+        print("All checks passed. These use synthetic images; physical iPad/USB verification is still required.")
+    }
 } catch {
     fputs("FAIL: \(error)\n", stderr)
     exit(1)

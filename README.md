@@ -70,6 +70,16 @@ cd ~/Source/ipad-usb-camera
 
 Click **Connect / Reconnect**. The first real-device success criterion is live front-camera video with an increasing frame counter and a nonzero fps value. Disconnecting the USB cable should stop the stream; reconnect the cable and click **Connect / Reconnect** to resume.
 
+The Mac app connects automatically when its window opens; use **Connect / Reconnect** after restarting the iPad app or USB bridge.
+
+To check actual iPad frames without opening the preview, leave the preview disconnected and run:
+
+```sh
+swift run CameraChecks --live
+```
+
+This waits up to 45 seconds for the camera, then checks at least 60 decoded frames and reports the received resolution and frame rate. It does not save camera images. The iPad accepts one receiver at a time, so disconnect the preview before this check.
+
 The Mac app uses a local ad-hoc signature and does not require your Apple Account or a paid developer membership.
 
 ## Troubleshooting

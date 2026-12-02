@@ -34,6 +34,7 @@ struct ReceiverApp: App {
                 Text("Preview prototype — Teams camera support comes in the next phase.")
                     .font(.caption).foregroundStyle(.secondary)
             }.padding(20).frame(minWidth: 680, minHeight: 500)
+                .onAppear { receiver.connect() }
                 .onDisappear { receiver.disconnect() }
         }
     }

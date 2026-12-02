@@ -1,29 +1,29 @@
 # Validation
 
-This is an initial prototype, not yet a verified iPad webcam.
+## Physical iPad USB stream — verified December 2, 2026
 
-- A physical iPad is visible on this Mac's USB bus.
-- Xcode 27.2 is installed. An unsigned ARM64 device build succeeded against the iOS 27.2 SDK, with an iOS 16 deployment target. Signing and physical-device testing remain pending.
-- Free-account signing requires the owner to add an Apple Account to Xcode, choose their Personal Team, and enable Developer Mode on the iPad.
-- Real camera capture and the loopback-only listener through usbmux must be tested on the iPad.
-- Teams virtual camera support is outside this first milestone.
+- Hardware: iPad Pro 12.9-inch (5th generation), iPadOS 18.7.8, connected to the Mac by USB.
+- Built the iPad app with Xcode 27.2 and installed it directly using a free Personal Team. No App Store submission.
+- The owner enabled Developer Mode, approved Mac signing prompts, trusted the developer profile on the iPad, and allowed camera access.
+- USB transport: `iproxy -l` forwards Mac loopback port 28765 to the iPad's loopback listener. Network devices are excluded by `-l`; neither app listens on the LAN.
+- Two separate live checks decoded 63 physical camera frames each through the production Mac receiver: **1280×720**, measured **15.1 fps** and **15.0 fps**.
+- The Mac preview then displayed the live image. Its UI reported **Streaming from iPad over USB**, **15 fps**, and an increasing counter (130 frames at the last UI check).
+- Test checks did not save any camera images. The live preview and USB bridge were left running.
 
-## Mac checks completed
+## Build and local checks
 
-- Release Mac receiver build succeeded using the installed Command Line Tools.
+- Signed ARM64 iPad device build succeeded against the iOS 27.2 SDK, targeting iOS 16 and later.
+- Release Mac preview build succeeded.
 - Generated Xcode project passed plist syntax validation.
-- iPad Swift source compiled successfully against the iOS device SDK without signing.
 - Framing checks passed for every packet split, one-byte chunks, combined frames, and invalid headers/lengths.
-- Integration checks passed using real JPEG images sent over a loopback TCP connection into the production Mac receiver, including disconnect and reconnect.
-- Mac app launched and its preview/controls were visually inspected.
+- Synthetic-JPEG integration checks passed through the production receiver over loopback TCP, including disconnect and reconnect.
+- Physical camera streaming was independently verified with `swift run CameraChecks --live`.
 
-GitHub Actions builds the iPad app against the simulator SDK without signing, in addition to running the Mac checks. Its result must be checked separately; it does not exercise physical camera capture or USB.
+## Limits and follow-up
 
-- USB bridge smoke check reached the attached iPad and received `Connection refused`, consistent with the camera app not being installed/running yet. This confirms device reachability, not video streaming.
-
-## Device installation preparation
-
-- Connected hardware reports iPad Pro 12.9-inch (5th generation), running iPadOS 18.7.8, paired over a wired connection.
-- Developer Mode was disabled at the latest device check.
-- Xcode initially had no Apple Account signed in. The owner needs to sign in and choose their free Personal Team for signing.
-- Mac framing and receiver integration checks passed again using full Xcode.
+- This milestone provides a Mac preview. A virtual camera selectable in Teams is not implemented yet.
+- Physically unplugging/reconnecting the cable, extended runtime, and background/resume behavior have not been acceptance-tested on the iPad.
+- Stop/start or switching receivers may require **Connect / Reconnect** in the Mac preview. The iPad accepts one receiver at a time.
+- Free Personal Team provisioning expires after seven days. Rebuild and reinstall when needed.
+- Personal signing-team selection remains local to this checkout; no certificates, private keys, or provisioning profiles are committed.
+- GitHub Actions is configured for unsigned simulator builds and Mac checks. Queued remote checks were superseded by local Xcode/device verification; no CI success is claimed.
