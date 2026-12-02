@@ -46,7 +46,7 @@ data = dict(name='iPad USB Camera', current_scene='iPad Camera', current_program
     scene_order=[dict(name='iPad Camera')], sources=[scene,feed], groups=[], transitions=[],
     quick_transitions=[], current_transition='Cut', transition_duration=0,
     preview_locked=True, resolution=dict(x=1280,y=720), version=2,
-    **{'virtual-camera': {'type2': 0}, 'modules': {}})
+    **{'virtual-camera': {'type2': 2, 'source': 'iPad USB Video'}, 'modules': {}})
 collection.parent.mkdir(parents=True, exist_ok=True)
 collection.write_text(json.dumps(data,indent=2)+'\n')
 print('Created OBS profile and scene collection: iPad USB Camera')

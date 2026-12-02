@@ -19,7 +19,7 @@ The native macOS camera extension is also preserved for switching away from OBS 
    ./scripts/start-obs-camera.sh
    ```
 
-6. OBS should use profile/scene collection **iPad USB Camera**, scene **iPad Camera**, and show **Stop Virtual Camera**, indicating that the camera is running.
+6. OBS should use profile/scene collection **iPad USB Camera**, scene **iPad Camera**, and show **Stop Virtual Camera**, indicating that the camera is running. Its virtual-camera output is set to **Source → iPad USB Video**.
 7. In Teams → Settings → Devices → Camera, select **OBS Virtual Camera**. Use your normal Mac microphone and speakers.
 
 The USB bridge, Mac bridge, and OBS must remain running. The camera target is **1280×720 at 30 fps**; physical incoming frames were measured at 29.9 fps with PiP/Sidecar active. OBS is also configured for 30 fps.
@@ -43,6 +43,7 @@ After approval, restarting OBS loaded the installed update to OBS 33.0.3 and all
 - **Black picture:** check the iPad app, visible PiP tile, USB cable, and Mac bridge status. Video intentionally turns black after one second without new source frames.
 - **OBS stays black although the Mac preview works:** select **iPad USB Video** in OBS and click **Refresh**. This is especially useful if OBS opened before the Mac relay was available.
 - **Connection loss:** the Mac bridge retries the iPad connection every two seconds. **Connect / Reconnect** is also available.
+- **Teams preview is black while OBS has video:** ensure OBS virtual-camera output is **Source → iPad USB Video**, then fully quit and reopen Teams while OBS Virtual Camera remains running. Switching cameras alone did not resolve the initial black preview; it worked after the Teams restart.
 - **OBS Virtual Camera is missing from Teams:** make sure the OBS camera extension is enabled and its virtual camera is running. Reopen Teams if its device list has not refreshed.
 - **Free-account app expired:** rebuild/reinstall from Xcode using your Personal Team. Free provisioning expires after seven days.
 

@@ -41,7 +41,7 @@
 - Installed iPad app version 0.3.0 with 30 fps capture, multitasking camera access, video-call PiP, and background media support. Removed the explicit stop-on-leaving-app handler.
 - The owner confirmed the PiP tile stayed visible while Sidecar was in use. The Mac still received the correct landscape stream.
 - Measured incoming physical-camera frames at **29.9 fps** over two seconds, then **301 frames over 10.06 seconds (29.9 fps)** with every sampled source-freshness check true. These counts are before the OBS output clock.
-- The owner reported a portrait/letterboxed PiP tile. A fix now applies landscape orientation once the preview connection exists and when PiP starts, and uses a landscape video-call view size. Built and installed; final visual confirmation of the tile is pending the owner.
+- The owner reported a portrait/letterboxed PiP tile. A fix now applies landscape orientation once the preview connection exists and when PiP starts, and uses a landscape video-call view size. Built and installed; the owner subsequently confirmed that the floating tile is fixed.
 - Added a local-only OBS relay on 127.0.0.1:28766 with multipart JPEG, bounded clients/in-flight sends, a 30 fps output clock, and black output after one second without new camera frames.
 - HTTP relay checks verified that the original camera JPEG is delivered and a stale source becomes a decoded black image.
 - The Mac receiver automatically reconnects after failures. Source frames were observed arriving again after restarting the Mac bridge.
@@ -52,3 +52,11 @@
 - Confirmed the relay had an OBS streaming client and fresh physical-camera frames after the final restart/refresh.
 - Signed iPad build, Mac release build, protocol/receiver/pixel/relay checks, and the native extension's unsigned build passed.
 - Native camera source, project, setup app, and signing script remain available. The native format is now 30 fps; actual activation still requires eligible Apple signing.
+
+## Teams black-preview follow-up
+
+- The owner reported black Teams video despite working pictures in the Mac bridge and OBS. Reproduced the black preview after allowing the initial camera-switch transition to settle.
+- Set OBS Virtual Camera output to **Source → iPad USB Video** and reopened the OBS camera in Teams. Switching cameras alone still returned to black.
+- Fully quit and reopened Teams while the OBS virtual camera stayed running. The owner subsequently reported that it was working.
+- Saved the direct-source route in the OBS setup script and added the Teams restart step to troubleshooting. This sequence restored the result; a single underlying cause was not established.
+- The owner also confirmed the PiP landscape fix works.
