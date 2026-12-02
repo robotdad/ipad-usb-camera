@@ -22,13 +22,21 @@ struct IPadCameraApp: App {
                             .buttonStyle(.bordered).disabled(!camera.running || !pip.possible)
                     }.controlSize(.large)
                     VStack(alignment: .leading, spacing: 8) {
+                        Text("Floating tile content").font(.headline)
+                        Picker("Floating tile content", selection: $pip.tileContent) {
+                            ForEach(CameraTileContent.allCases) { content in
+                                Text(content.title).tag(content)
+                            }
+                        }.pickerStyle(.segmented)
+                        Text("Status shows camera activity without a self-view. Keep the floating tile visible.")
+                            .font(.caption).foregroundStyle(.secondary)
                         Text("Floating tile shape").font(.headline)
                         Picker("Floating tile shape", selection: $pip.tileShape) {
                             ForEach(CameraTileShape.allCases) { shape in
                                 Text(shape.title).tag(shape)
                             }
                         }.pickerStyle(.segmented)
-                        Text("Square crops only the floating preview. The Mac still receives the full widescreen image. iPadOS controls the tile’s final size.")
+                        Text("Shape affects only the floating tile. The Mac still receives the full widescreen image. iPadOS controls the tile’s final size.")
                             .font(.caption).foregroundStyle(.secondary)
                     }.frame(maxWidth: 480)
                     Text("Pinch the floating tile outward to enlarge it, or inward to return to iPadOS’s smallest size. Drag it to a corner and keep it on-screen.")
@@ -42,6 +50,7 @@ struct IPadCameraApp: App {
                         .font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 }.padding(24).frame(maxWidth: .infinity)
             }
+            .onAppear { pip.observeCamera(camera) }
             .onChange(of: camera.running) { running in pip.setCameraRunning(running) }
         }
     }

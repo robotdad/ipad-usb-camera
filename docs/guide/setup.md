@@ -118,3 +118,7 @@ On the iPad, open iPad USB Camera, tap **Start camera**, then **Float camera for
 On the Mac, run `./scripts/start-obs-camera.sh` from the checkout. This starts the USB bridge, builds/opens the Mac receiver, and opens OBS with the dedicated profile and virtual-camera option. Keep the Mac receiver and OBS running during the meeting; minimizing their windows is fine. If OBS is already open, confirm its virtual camera is running. Then select **OBS Virtual Camera** in Teams and move the meeting window to the iPad display. There is no need to start an OBS broadcast or recording.
 
 The receiver app by itself does not start OBS or the USB bridge. The launcher is the current convenience entry point. A future native-camera release is intended to remove the OBS dependency.
+
+## Trying the status-only tile
+
+In the iPad app, select **Status** under **Floating tile content**, start capture, float the tile, and switch to Sidecar. The tile shows camera activity and sent-frame count instead of the self-view. Leave it visible and confirm fresh moving video on the Mac. Select **Camera** to restore the floating self-view. On the reference M1 iPad Pro, the owner confirmed Status over Sidecar and a 20-second Mac-side check measured fresh physical-camera input at approximately 30 fps. This experiment uses the same system PiP window and its size/visibility limits; it does not create an interactive overlay or remove the need for a visible tile.

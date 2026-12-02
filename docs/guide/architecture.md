@@ -69,3 +69,9 @@ This is an alternative output stage, not another concurrent consumer of the iPad
 - The Mac preview can be locally signed; our native camera install requires a capability unavailable to a free Personal Team.
 - OBS and Teams are separate applications with their own privacy, recording, and update behavior.
 - This is video-only. Adding microphone transport requires a separate design for consent, clocking, synchronization, echo, and routing.
+
+## Status-only floating tile experiment
+
+The iPad app can switch the floating content between **Status** and **Camera**. Status uses a UIKit camera icon and labels for session activity/interruption, connection status, and frames sent. It explicitly detaches the floating preview layer from its capture session and removes it from the content hierarchy. The inline foreground preview and capture/USB pipeline are independent and retain their existing behavior.
+
+Telemetry is observed directly from the capture model on the main queue, so the tile does not depend on the foreground SwiftUI body being redrawn. An interrupted session is labeled paused. Shape selection still applies to either content mode. The tile remains noninteractive and must stay visible. Replacing its self-view does not establish support for hidden capture, arbitrary floating app controls, or App Store approval; measure incoming source frames with relay health when evaluating it.

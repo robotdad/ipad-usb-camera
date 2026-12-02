@@ -34,6 +34,7 @@ Generated Xcode projects are checked in. Keep them aligned with their YAML defin
 - Output black when source video becomes stale; do not leave old camera images visible indefinitely.
 - The current target is 1280×720 source at 30 fps. Measure incoming source frames; an OBS/relay output clock can repeat frames and is not an input-fps test.
 - Use supported AVKit/AVFoundation PiP/multitasking. The tile must remain visible. Do not introduce silent-audio loops, fake VoIP modes, or security-check bypasses to keep an invisible camera alive.
+- Status-only floating PiP was verified locally over Sidecar with fresh USB source frames near 30 fps. In Status mode, keep the floating preview layer detached; do not hide a rendering video layer behind the status view. Preserve the visible tile and treat Store acceptance as unverified.
 - Preview connections may not exist during view creation. Preserve the late orientation update and landscape PiP behavior.
 - Video only today. Do not silently add microphone capture, recording, analytics, cloud uploads, or work-account sign-in.
 - Preserve users' OBS collections, profiles, recordings, and ongoing meetings. Keep this setup in the dedicated iPad USB Camera collection/profile. The saved virtual-camera route is Source → iPad USB Video.

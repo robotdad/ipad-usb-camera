@@ -102,3 +102,11 @@
 - The owner reported no foreground preview rectangle at all, only text/buttons. Added an explicit 16:9 `UIViewRepresentable.sizeThatFits` result so the UIKit preview reserves height in its scrolling SwiftUI parent. This addresses the layout failure; it is distinct from a visible but black preview.
 - Signed iPad device build succeeded, and the updated app installed/launched. Documentation link checks passed. The owner subsequently confirmed that the update works, covering the restored preview and Square tile workflow. Exact tile dimensions and covered area were not measured. Relay health also confirmed fresh camera frames with an OBS client.
 - Reviewed Apple's foreground/multitasking/background capture documentation. No supported invisible-background capture route was established; alternate visible multitasking layouts with Sidecar remain untested.
+
+## Status-only floating tile — December 2, 2026
+
+- Added Status/Camera floating content choices with a remembered selection. The test build defaults to Status when no selection exists. Status contains only UIKit icon/labels and live camera/session/connection/frame-count information; the floating video-preview layer is removed and detached from the capture session in this mode. The foreground inline preview is independent.
+- Signed iPad device build succeeded and the app was installed/launched. The owner selected Status, floated it over Sidecar, and confirmed that the status display replaced the self-view and its sent-frame counter continued increasing.
+- Measured physical-camera input at the Mac relay for 20 seconds while the owner left Status visible over Sidecar. Four five-second intervals measured **30.0, 29.9, 29.9, and 30.2 source fps**. Every sample reported fresh camera frames and one OBS relay client. This verifies continuing USB camera video beyond an animated tile or relay output clock.
+- No camera images or recordings were saved. Capture settings, wire framing, stale-frame behavior, and OBS routing were unchanged. The Camera fallback compiles but switching back during an active PiP session was not separately acceptance-tested in this experiment.
+- Status-only PiP is a verified local behavior on the reference iPad, not a claim of App Store review acceptance, arbitrary floating controls, invisible capture, or support for stashed/closed PiP. The tile must remain visible.

@@ -1,5 +1,6 @@
 import AVFoundation
 import AVKit
+import Combine
 import SwiftUI
 import UIKit
 
@@ -38,11 +39,74 @@ enum CameraTileShape: String, CaseIterable, Identifiable {
     }
 }
 
+enum CameraTileContent: String, CaseIterable, Identifiable {
+    case status, camera
+    var id: String { rawValue }
+    var title: String { rawValue.capitalized }
+}
+
+final class CameraStatusView: UIView {
+    private let icon = UIImageView()
+    private let title = UILabel()
+    private let detail = UILabel()
+    private let count = UILabel()
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        backgroundColor = UIColor(red: 0.09, green: 0.10, blue: 0.12, alpha: 1)
+        icon.contentMode = .scaleAspectFit
+        icon.preferredSymbolConfiguration = .init(pointSize: 25, weight: .medium)
+        title.font = .systemFont(ofSize: 15, weight: .semibold)
+        detail.font = .systemFont(ofSize: 10)
+        count.font = .monospacedDigitSystemFont(ofSize: 10, weight: .regular)
+        for label in [title, detail, count] {
+            label.textColor = .white
+            label.textAlignment = .center
+            label.numberOfLines = 2
+            label.adjustsFontSizeToFitWidth = true
+            label.minimumScaleFactor = 0.8
+        }
+        detail.textColor = .lightGray
+        count.textColor = .lightGray
+        let stack = UIStackView(arrangedSubviews: [icon, title, detail, count])
+        stack.axis = .vertical
+        stack.alignment = .center
+        stack.spacing = 6
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.centerXAnchor.constraint(equalTo: centerXAnchor),
+            stack.centerYAnchor.constraint(equalTo: centerYAnchor),
+            stack.leadingAnchor.constraint(greaterThanOrEqualTo: leadingAnchor, constant: 10),
+            stack.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -10),
+            icon.heightAnchor.constraint(equalToConstant: 27)
+        ])
+        update(running: false, interrupted: false, sessionRunning: false,
+               status: "Start the camera", frames: 0)
+    }
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    func update(running: Bool, interrupted: Bool, sessionRunning: Bool, status: String, frames: Int) {
+        let capturing = running && sessionRunning && !interrupted
+        title.text = interrupted ? "Camera paused" : capturing ? "Camera active" : running ? "Starting camera" : "Camera stopped"
+        icon.image = UIImage(systemName: capturing ? "video.fill" : "video.slash.fill")
+        icon.tintColor = capturing ? .systemGreen : interrupted ? .systemOrange : .lightGray
+        detail.text = status
+        count.text = "\(frames) frames sent · USB"
+    }
+}
+
 final class CameraPiP: NSObject, ObservableObject, AVPictureInPictureControllerDelegate {
     @Published var tileShape: CameraTileShape {
         didSet {
             UserDefaults.standard.set(tileShape.rawValue, forKey: "floatingCameraTileShape")
             applyPreferredTileSize()
+        }
+    }
+    @Published var tileContent: CameraTileContent {
+        didSet {
+            UserDefaults.standard.set(tileContent.rawValue, forKey: "floatingCameraTileContent")
+            applyTileContent()
         }
     }
     private var preferredTileSize: CGSize { tileShape.preferredSize }
@@ -52,12 +116,52 @@ final class CameraPiP: NSObject, ObservableObject, AVPictureInPictureControllerD
     private var controller: AVPictureInPictureController?
     private var observation: NSKeyValueObservation?
     private var pipPreview: CameraPreviewView?
+    private let statusView = CameraStatusView()
+    private var captureSession: AVCaptureSession?
+    private var telemetry: AnyCancellable?
     private var callViewController: AVPictureInPictureVideoCallViewController?
 
     override init() {
+        tileContent = UserDefaults.standard.string(forKey: "floatingCameraTileContent")
+            .flatMap(CameraTileContent.init(rawValue:)) ?? .status
         tileShape = UserDefaults.standard.string(forKey: "floatingCameraTileShape")
             .flatMap(CameraTileShape.init(rawValue:)) ?? .square
         super.init()
+    }
+
+    func observeCamera(_ camera: CameraStreamer) {
+        guard telemetry == nil else { return }
+        telemetry = Publishers.CombineLatest3(camera.$running, camera.$status, camera.$framesSent)
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self, weak camera] running, status, frames in
+                guard let self, let camera else { return }
+                self.statusView.update(running: running, interrupted: camera.session.isInterrupted,
+                    sessionRunning: camera.session.isRunning, status: status, frames: frames)
+            }
+    }
+
+    private func applyTileContent() {
+        guard let callViewController, let pipPreview else { return }
+        pipPreview.removeFromSuperview()
+        statusView.removeFromSuperview()
+        let content: UIView
+        if tileContent == .status {
+            // This experiment uses no video layer in the floating content.
+            // Capture and the full-screen inline preview remain independent.
+            pipPreview.preview.session = nil
+            content = statusView
+        } else {
+            if let captureSession { pipPreview.attach(captureSession) }
+            content = pipPreview
+        }
+        content.translatesAutoresizingMaskIntoConstraints = false
+        callViewController.view.addSubview(content)
+        NSLayoutConstraint.activate([
+            content.leadingAnchor.constraint(equalTo: callViewController.view.leadingAnchor),
+            content.trailingAnchor.constraint(equalTo: callViewController.view.trailingAnchor),
+            content.topAnchor.constraint(equalTo: callViewController.view.topAnchor),
+            content.bottomAnchor.constraint(equalTo: callViewController.view.bottomAnchor)
+        ])
     }
 
     private func applyPreferredTileSize() {
@@ -71,18 +175,10 @@ final class CameraPiP: NSObject, ObservableObject, AVPictureInPictureControllerD
         let call = AVPictureInPictureVideoCallViewController()
         call.preferredContentSize = preferredTileSize
         call.view.frame = CGRect(origin: .zero, size: preferredTileSize)
-        let preview = CameraPreviewView()
-        preview.attach(session)
-        pipPreview = preview
-        preview.translatesAutoresizingMaskIntoConstraints = false
-        call.view.addSubview(preview)
-        NSLayoutConstraint.activate([
-            preview.leadingAnchor.constraint(equalTo: call.view.leadingAnchor),
-            preview.trailingAnchor.constraint(equalTo: call.view.trailingAnchor),
-            preview.topAnchor.constraint(equalTo: call.view.topAnchor),
-            preview.bottomAnchor.constraint(equalTo: call.view.bottomAnchor)
-        ])
+        captureSession = session
+        pipPreview = CameraPreviewView()
         callViewController = call
+        applyTileContent()
         let content = AVPictureInPictureController.ContentSource(activeVideoCallSourceView: source, contentViewController: call)
         let pip = AVPictureInPictureController(contentSource: content)
         controller = pip
