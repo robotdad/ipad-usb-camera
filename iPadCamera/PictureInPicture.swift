@@ -27,6 +27,7 @@ final class CameraPreviewView: UIView {
 }
 
 final class CameraPiP: NSObject, ObservableObject, AVPictureInPictureControllerDelegate {
+    private let preferredTileSize = CGSize(width: 240, height: 135)
     @Published var possible = false
     @Published var active = false
     @Published var message = "Use the floating camera tile while using Sidecar."
@@ -35,11 +36,17 @@ final class CameraPiP: NSObject, ObservableObject, AVPictureInPictureControllerD
     private var pipPreview: CameraPreviewView?
     private var callViewController: AVPictureInPictureVideoCallViewController?
 
+    private func applyPreferredTileSize() {
+        // AVKit treats this as a preference. iPadOS controls the final window
+        // size and the user can resize it with a pinch gesture.
+        callViewController?.preferredContentSize = preferredTileSize
+    }
+
     func attach(source: UIView, session: AVCaptureSession) {
         guard AVPictureInPictureController.isPictureInPictureSupported(), controller == nil else { return }
         let call = AVPictureInPictureVideoCallViewController()
-        call.preferredContentSize = CGSize(width: 1280, height: 720)
-        call.view.frame = CGRect(x: 0, y: 0, width: 1280, height: 720)
+        call.preferredContentSize = preferredTileSize
+        call.view.frame = CGRect(origin: .zero, size: preferredTileSize)
         let preview = CameraPreviewView()
         preview.attach(session)
         pipPreview = preview
@@ -89,11 +96,11 @@ final class CameraPiP: NSObject, ObservableObject, AVPictureInPictureControllerD
     func stop() { controller?.stopPictureInPicture() }
     func pictureInPictureControllerWillStartPictureInPicture(_ pictureInPictureController: AVPictureInPictureController) {
         pipPreview?.orient()
-        callViewController?.preferredContentSize = CGSize(width: 1280, height: 720)
+        applyPreferredTileSize()
     }
     func pictureInPictureControllerDidStartPictureInPicture(_ pictureInPictureController: AVPictureInPictureController) {
         active = true
-        message = "Floating camera active. Switch to Sidecar and keep the tile visible."
+        message = "Floating camera active. Pinch inward to shrink it and move it to a corner. Keep the tile on-screen."
     }
     func pictureInPictureControllerDidStopPictureInPicture(_ pictureInPictureController: AVPictureInPictureController) {
         active = false

@@ -100,7 +100,7 @@ A source frame rate near 30 and an OBS clock of 30 do not by themselves verify T
 
 1. In the iPad camera app, tap **Float camera for Sidecar**.
 2. Switch to Sidecar and put the Mac Teams window on the iPad display.
-3. Keep the PiP tile visible during the meeting. You can position it away from the people/content you need to see.
+3. Keep the PiP tile visible during the meeting. Drag it to a corner away from meeting controls. Pinch outward to enlarge it, or inward to return to iPadOS’s minimum. On the reference iPad, the default tile was already at that minimum; smaller app-requested sizes had no visible effect. Resizing the preview does not change the camera stream’s resolution or frame rate.
 4. Keep the iPad unlocked. If the tile is stashed, closed, or another app takes the camera, iPadOS may interrupt capture.
 
 Apple supports this through [camera access while multitasking](https://developer.apple.com/documentation/avkit/accessing-the-camera-while-multitasking-on-ipad) and [video-call PiP](https://developer.apple.com/documentation/avkit/adopting-picture-in-picture-for-video-calls). An invisible, unrestricted background camera is not promised.

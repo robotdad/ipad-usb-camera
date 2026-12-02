@@ -23,6 +23,8 @@ Only one direct receiver is accepted. The sender reserves a single in-flight sen
 
 `PictureInPicture.swift` uses AVKit's video-call PiP controller and capture preview layers. The session enables multitasking camera access only when the environment reports support. The app uses the background media capability for PiP; it does not play silent audio or claim a VoIP mode to evade suspension. The user must keep the tile visible. Interruption notifications explain pauses, and iPadOS can resume the retained capture request when access returns.
 
+The video-call controller requests landscape content at 240×135 points, but AVKit/iPadOS determines the actual floating-window size. On the reference iPad, different absolute-size requests at 16:9 had no visible effect; the default tile was already at the system minimum. Experimental size-preset controls were removed after that physical-device result. The user can pinch outward to enlarge and inward to return to the minimum. None of this reconfigures capture resolution or frame rate. See Apple's [content controller sizing documentation](https://developer.apple.com/documentation/avkit/avpictureinpicturecontroller/contentsource-swift.class/activevideocallcontentviewcontroller).
+
 The stream and preview use landscape-right orientation. Preview connections can appear after their views are created, so orientation is reapplied during layout/PiP startup. Do not regress this into a one-time setup before the connection exists.
 
 ## USB protocol

@@ -21,6 +21,8 @@ struct IPadCameraApp: App {
                         Button("Float camera for Sidecar") { pip.start() }
                             .buttonStyle(.bordered).disabled(!camera.running || !pip.possible)
                     }.controlSize(.large)
+                    Text("Pinch the floating tile outward to enlarge it, or inward to return to iPadOS’s smallest size. Drag it to a corner and keep it on-screen.")
+                        .font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.center)
                     Text(pip.message).font(.callout).multilineTextAlignment(.center)
                     if camera.running && !camera.multitaskingSupported {
                         Text("This device is not reporting camera multitasking support. Keep the camera app visible.")

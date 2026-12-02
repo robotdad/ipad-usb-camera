@@ -24,6 +24,11 @@ Start the camera, use **Float camera for Sidecar**, then switch to Sidecar. Keep
 
 A device must report multitasking-camera support. Removing the stop-on-background handler does not grant unrestricted background capture. Unsupported devices/environments may need the camera app to remain visible. Apple's supported PiP path is documented in [video-call PiP](https://developer.apple.com/documentation/avkit/adopting-picture-in-picture-for-video-calls).
 
+## The floating tile covers meeting content
+
+Use the system pinch gesture: pinch outward to enlarge the tile and inward to return to the system minimum. Drag the tile into a corner away from meeting controls. On the reference iPad, the default tile was already the minimum: pinching could enlarge it but could not shrink it below its starting size. App-requested 240×135, 480×270, and 640×360 sizes did not visibly resize it, so the experimental preset buttons were removed. The camera stream keeps its existing resolution and frame rate.
+Dragging the tile off-screen stashes it and interrupts camera capture. Keep the entire tile on-screen. There is no supported app control for removing the system's minimum size or making an invisible capture tile. The app cannot force a smaller window through the tested supported sizing API.
+
 ## PiP is portrait or letterboxed
 
 Use a current source build. Preview-layer orientation must be applied after the capture connection exists and again when PiP starts. This was fixed and verified by the original user; the stream uses landscape-right orientation (iPad top edge on the left). This does not imply arbitrary rotation is already fully supported.

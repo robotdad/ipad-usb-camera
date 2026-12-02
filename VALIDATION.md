@@ -89,3 +89,9 @@
 - Verified diagnostic signatures and observed container home paths for sandboxed probes. No direct camera connection, device identifiers, or imagery were used in the reports. The result blocks the current transport unchanged in a sandboxed Store build; it does not establish an App Review decision or rule out a future supported transport.
 - Added the repeatable sandbox probe, detailed assessment, and distribution recommendation to the roadmap.
 - The previous Mac bundle contained the ICNS but the owner reported a stale/generic Dock icon. Added an application delegate that explicitly sets the running application's icon from its bundled ICNS at launch. Mac release build and signature verification passed; reopened the companion, refreshed its OBS source, and confirmed fresh source frames with a relay client. Owner-visible Dock confirmation remains separate from build validation.
+
+## Floating tile minimum-size investigation — December 2, 2026
+
+- Built and installed an experimental iPad UI with 240×135, 480×270, and 640×360 landscape preferred-content sizes. Signed device build succeeded; relay health measured 29.9 incoming source fps with fresh video and an OBS client.
+- The owner tested on the reference iPad: Compact matched the previous default, the preset buttons made no visible difference, and pinching could enlarge but could not shrink below the initial size. The tested absolute size hints are therefore not usable as size presets on this setup.
+- Removed the ineffective size controls, retained a small landscape content preference, and added accurate pinch/corner-placement guidance. The cleaned-up signed device build and documentation checks passed. No claim is made that the tile can shrink below the observed system minimum or remain capturing while stashed.
