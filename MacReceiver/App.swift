@@ -1,0 +1,40 @@
+import SwiftUI
+import ReceiverCore
+
+@main
+struct ReceiverApp: App {
+    @StateObject private var receiver = Receiver()
+
+    var body: some Scene {
+        WindowGroup("iPad USB Camera") {
+            VStack(alignment: .leading, spacing: 14) {
+                HStack {
+                    Text("iPad USB Camera").font(.title2.bold())
+                    Spacer()
+                    Text("USB · Local only").foregroundStyle(.secondary)
+                }
+                ZStack {
+                    Color.black
+                    if let image = receiver.image {
+                        Image(nsImage: image).resizable().scaledToFit()
+                    } else {
+                        VStack(spacing: 10) {
+                            Image(systemName: "ipad.landscape").font(.system(size: 48))
+                            Text("Waiting for your iPad camera")
+                        }.foregroundStyle(.white.opacity(0.7))
+                    }
+                }.frame(minHeight: 360).clipShape(RoundedRectangle(cornerRadius: 12))
+                Text(receiver.status).font(.callout).textSelection(.enabled)
+                HStack {
+                    Button("Connect / Reconnect") { receiver.connect() }.keyboardShortcut("r")
+                    Button("Disconnect") { receiver.disconnect() }
+                    Spacer()
+                    Text("\(receiver.framesPerSecond) fps · \(receiver.frameCount) frames").monospacedDigit().foregroundStyle(.secondary)
+                }
+                Text("Preview prototype — Teams camera support comes in the next phase.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }.padding(20).frame(minWidth: 680, minHeight: 500)
+                .onDisappear { receiver.disconnect() }
+        }
+    }
+}

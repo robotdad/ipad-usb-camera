@@ -1,0 +1,20 @@
+name: Build and check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  mac-and-ipad:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check framing and Mac receiver
+        run: ./scripts/test.sh
+      - name: Build Mac preview
+        run: swift build -c release --product iPadCameraReceiver
+      - name: Build iPad app without signing
+        run: >-
+          xcodebuild -project iPadUSBCamera.xcodeproj
+          -scheme iPadCamera -configuration Debug
+          -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
+          -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=NO build

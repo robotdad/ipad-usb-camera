@@ -1,0 +1,120 @@
+import AppKit
+import Foundation
+import Network
+import FrameProtocol
+import ReceiverCore
+
+struct CheckFailure: Error, CustomStringConvertible {
+    let description: String
+}
+func check(_ condition: @autoclosure () -> Bool, _ message: String) throws {
+    if !condition() { throw CheckFailure(description: message) }
+}
+func expectError(_ expected: FrameError, _ body: () throws -> Void) throws {
+    do {
+        try body()
+    } catch let error as FrameError {
+        try check(error == expected, "Expected \(expected), got \(error)")
+        return
+    }
+    throw CheckFailure(description: "Expected \(expected), but no error was thrown")
+}
+func waitUntil(_ description: String, timeout: TimeInterval = 5, _ predicate: () -> Bool) throws {
+    let deadline = Date().addingTimeInterval(timeout)
+    while !predicate() && Date() < deadline {
+        RunLoop.main.run(until: Date().addingTimeInterval(0.01))
+    }
+    try check(predicate(), "Timed out: \(description)")
+}
+
+func framingChecks() throws {
+    let jpeg = Data([0xff, 0xd8, 1, 2, 3, 0xff, 0xd9])
+    let packet = try CameraWire.packet(jpeg: jpeg)
+    for split in 0...packet.count {
+        var decoder = FrameDecoder()
+        let first = try decoder.append(Data(packet.prefix(split)))
+        let second = try decoder.append(Data(packet.dropFirst(split)))
+        try check(first + second == [jpeg], "TCP split at \(split)")
+    }
+    let frames = [Data([1, 2]), Data([3]), Data([4, 5, 6])]
+    let bytes = try frames.reduce(into: Data()) { $0.append(try CameraWire.packet(jpeg: $1)) }
+    var decoder = FrameDecoder()
+    let combined = try decoder.append(bytes)
+    try check(combined == frames, "Coalesced frames")
+    var fragmented = FrameDecoder()
+    var decoded: [Data] = []
+    for byte in bytes { decoded += try fragmented.append(Data([byte])) }
+    try check(decoded == frames, "One-byte chunks")
+    var badMagic = FrameDecoder()
+    try expectError(.invalidMagic) { _ = try badMagic.append(Data(repeating: 0, count: 8)) }
+    for length: UInt32 in [0, UInt32(CameraWire.maxFrameBytes + 1), UInt32.max] {
+        var decoder = FrameDecoder()
+        var header = CameraWire.magic
+        header.append(contentsOf: [UInt8((length >> 24) & 255), UInt8((length >> 16) & 255), UInt8((length >> 8) & 255), UInt8(length & 255)])
+        try expectError(.invalidLength) { _ = try decoder.append(header) }
+    }
+    try expectError(.invalidLength) { _ = try CameraWire.packet(jpeg: Data()) }
+    try expectError(.invalidLength) { _ = try CameraWire.packet(jpeg: Data(repeating: 0, count: CameraWire.maxFrameBytes + 1)) }
+    print("PASS: TCP fragmentation, coalescing, and invalid-header/length checks")
+}
+
+func receiverChecks() throws {
+    let bitmap = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 32, pixelsHigh: 24,
+                                  bitsPerSample: 8, samplesPerPixel: 3, hasAlpha: false,
+                                  isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+    memset(bitmap.bitmapData!, 180, bitmap.bytesPerRow * bitmap.pixelsHigh)
+    let jpeg = bitmap.representation(using: .jpeg, properties: [:])!
+    let packet = try CameraWire.packet(jpeg: jpeg)
+    let parameters = NWParameters.tcp
+    parameters.requiredLocalEndpoint = .hostPort(host: "127.0.0.1", port: .any)
+    let server = try NWListener(using: parameters)
+    var peers: [NWConnection] = [] // all callbacks run on main for this test
+    var serverError: NWError?
+    server.stateUpdateHandler = { if case .failed(let error) = $0 { serverError = error } }
+    server.newConnectionHandler = { peer in
+        peers.append(peer)
+        peer.stateUpdateHandler = { state in
+            guard case .ready = state else { return }
+            peer.send(content: Data(packet.prefix(3)), completion: .contentProcessed { _ in
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+                    var remainder = Data(packet.dropFirst(3))
+                    remainder.append(packet)
+                    peer.send(content: remainder, completion: .contentProcessed { _ in })
+                }
+            })
+        }
+        peer.start(queue: .main)
+    }
+    server.start(queue: .main)
+    defer { peers.forEach { $0.cancel() }; server.cancel() }
+    try waitUntil("test server ready") { server.state == .ready || serverError != nil }
+    if let serverError { throw serverError }
+    print("Test server port: \(server.port!.rawValue)")
+    let receiver = Receiver(port: server.port!.rawValue)
+    defer { receiver.disconnect() }
+    receiver.connect()
+    do {
+        try waitUntil("two real JPEG frames decoded by the Mac receiver") { receiver.frameCount == 2 }
+    } catch {
+        print("Diagnostic: status=\(receiver.status), frames=\(receiver.frameCount), peers=\(peers.count), server=\(server.state)")
+        throw error
+    }
+    try check(receiver.connected, "Receiver connected")
+    try check(receiver.image?.isValid == true, "JPEG decoded into a valid preview image")
+    peers.last?.cancel()
+    try waitUntil("disconnect detected") { !receiver.connected }
+    receiver.connect()
+    try waitUntil("reconnect and new frames") { peers.count == 2 && receiver.frameCount == 2 && receiver.connected }
+    receiver.disconnect()
+    try waitUntil("manual disconnect") { !receiver.connected }
+    print("PASS: Mac receiver decoded JPEGs over loopback, detected disconnect, and reconnected")
+}
+
+do {
+    try framingChecks()
+    try receiverChecks()
+    print("All checks passed. These use synthetic images; physical iPad/USB verification is still required.")
+} catch {
+    fputs("FAIL: \(error)\n", stderr)
+    exit(1)
+}
