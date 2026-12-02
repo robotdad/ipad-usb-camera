@@ -21,6 +21,16 @@ struct IPadCameraApp: App {
                         Button("Float camera for Sidecar") { pip.start() }
                             .buttonStyle(.bordered).disabled(!camera.running || !pip.possible)
                     }.controlSize(.large)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Floating tile shape").font(.headline)
+                        Picker("Floating tile shape", selection: $pip.tileShape) {
+                            ForEach(CameraTileShape.allCases) { shape in
+                                Text(shape.title).tag(shape)
+                            }
+                        }.pickerStyle(.segmented)
+                        Text("Square crops only the floating preview. The Mac still receives the full widescreen image. iPadOS controls the tile’s final size.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }.frame(maxWidth: 480)
                     Text("Pinch the floating tile outward to enlarge it, or inward to return to iPadOS’s smallest size. Drag it to a corner and keep it on-screen.")
                         .font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.center)
                     Text(pip.message).font(.callout).multilineTextAlignment(.center)

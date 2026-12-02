@@ -26,8 +26,26 @@ final class CameraPreviewView: UIView {
     }
 }
 
+enum CameraTileShape: String, CaseIterable, Identifiable {
+    case square, wide
+    var id: String { rawValue }
+    var title: String { rawValue.capitalized }
+    var preferredSize: CGSize {
+        switch self {
+        case .square: return CGSize(width: 180, height: 180)
+        case .wide: return CGSize(width: 240, height: 135)
+        }
+    }
+}
+
 final class CameraPiP: NSObject, ObservableObject, AVPictureInPictureControllerDelegate {
-    private let preferredTileSize = CGSize(width: 240, height: 135)
+    @Published var tileShape: CameraTileShape {
+        didSet {
+            UserDefaults.standard.set(tileShape.rawValue, forKey: "floatingCameraTileShape")
+            applyPreferredTileSize()
+        }
+    }
+    private var preferredTileSize: CGSize { tileShape.preferredSize }
     @Published var possible = false
     @Published var active = false
     @Published var message = "Use the floating camera tile while using Sidecar."
@@ -35,6 +53,12 @@ final class CameraPiP: NSObject, ObservableObject, AVPictureInPictureControllerD
     private var observation: NSKeyValueObservation?
     private var pipPreview: CameraPreviewView?
     private var callViewController: AVPictureInPictureVideoCallViewController?
+
+    override init() {
+        tileShape = UserDefaults.standard.string(forKey: "floatingCameraTileShape")
+            .flatMap(CameraTileShape.init(rawValue:)) ?? .square
+        super.init()
+    }
 
     private func applyPreferredTileSize() {
         // AVKit treats this as a preference. iPadOS controls the final window
@@ -127,4 +151,10 @@ struct CameraPreview: UIViewRepresentable {
         return view
     }
     func updateUIView(_ uiView: CameraPreviewView, context: Context) { uiView.orient() }
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: CameraPreviewView, context: Context) -> CGSize? {
+        // UIView has no intrinsic preview size; reserve visible space even
+        // inside a vertically scrolling SwiftUI view.
+        let width = min(proposal.width ?? 640, 640)
+        return CGSize(width: width, height: width * 9 / 16)
+    }
 }

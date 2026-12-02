@@ -26,8 +26,20 @@ A device must report multitasking-camera support. Removing the stop-on-backgroun
 
 ## The floating tile covers meeting content
 
+Try **Square** under **Floating tile shape** to request a 1:1 floating preview; use **Wide** for 16:9. The square preview crops locally while the Mac feed stays widescreen. Actual footprint depends on iPadOS.
+
 Use the system pinch gesture: pinch outward to enlarge the tile and inward to return to the system minimum. Drag the tile into a corner away from meeting controls. On the reference iPad, the default tile was already the minimum: pinching could enlarge it but could not shrink it below its starting size. App-requested 240×135, 480×270, and 640×360 sizes did not visibly resize it, so the experimental preset buttons were removed. The camera stream keeps its existing resolution and frame rate.
 Dragging the tile off-screen stashes it and interrupts camera capture. Keep the entire tile on-screen. There is no supported app control for removing the system's minimum size or making an invisible capture tile. The app cannot force a smaller window through the tested supported sizing API.
+
+## The foreground app shows no preview area
+
+Update to the current build. The inline UIKit camera view now declares a 16:9 size to SwiftUI; without an intrinsic or explicit size, the preview could collapse in the scrolling interface. Start the camera and check that the preview has a visible rectangle. A visible but black rectangle is a different rendering/capture issue; check the interruption message and Mac source freshness.
+
+## Can capture continue with no visible app or tile?
+
+A foreground app can capture even if its own preview is missing or hidden. That does not grant general background capture. Apple's [multitasking camera modes](https://developer.apple.com/documentation/avkit/accessing-the-camera-while-multitasking-on-ipad) cover visible PiP, Split View, Slide Over, and Stage Manager. The current app enables multitasking camera access when supported. The Sidecar combinations beyond PiP still need physical testing.
+
+For this capture route, [fully backgrounded camera access is prohibited](https://developer.apple.com/documentation/avfoundation/avcapturesession/interruptionreason/videodevicenotavailableinbackground), and [stashing PiP interrupts capture](https://developer.apple.com/documentation/avkit/adopting-picture-in-picture-for-video-calls). An empty foreground preview is a presentation bug, not an alternative hidden-camera background mode.
 
 ## PiP is portrait or letterboxed
 

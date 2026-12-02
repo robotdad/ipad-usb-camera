@@ -95,3 +95,10 @@
 - Built and installed an experimental iPad UI with 240×135, 480×270, and 640×360 landscape preferred-content sizes. Signed device build succeeded; relay health measured 29.9 incoming source fps with fresh video and an OBS client.
 - The owner tested on the reference iPad: Compact matched the previous default, the preset buttons made no visible difference, and pinching could enlarge but could not shrink below the initial size. The tested absolute size hints are therefore not usable as size presets on this setup.
 - Removed the ineffective size controls, retained a small landscape content preference, and added accurate pinch/corner-placement guidance. The cleaned-up signed device build and documentation checks passed. No claim is made that the tile can shrink below the observed system minimum or remain capturing while stashed.
+
+## Square tile and inline preview layout — December 2, 2026
+
+- Added a remembered Square/Wide floating-preview shape using AVKit preferred content aspect ratio. Square crops only the preview layer; the capture output and encoder retain their existing widescreen settings. Absolute tile dimensions remain under iPadOS control.
+- The owner reported no foreground preview rectangle at all, only text/buttons. Added an explicit 16:9 `UIViewRepresentable.sizeThatFits` result so the UIKit preview reserves height in its scrolling SwiftUI parent. This addresses the layout failure; it is distinct from a visible but black preview.
+- Signed iPad device build succeeded, and the updated app installed/launched. Documentation link checks passed. Physical confirmation of the restored inline preview, Square footprint, and PiP/Sidecar behavior is pending the owner's test. No claim is made yet that Square reduces total covered area on the reference iPad.
+- Reviewed Apple's foreground/multitasking/background capture documentation. No supported invisible-background capture route was established; alternate visible multitasking layouts with Sidecar remain untested.
